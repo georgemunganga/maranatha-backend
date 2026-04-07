@@ -210,7 +210,9 @@ class AdminOrderActionsTest extends TestCase
     {
         $token = AdminUser::factory()->create()->createToken('admin-access')->plainTextToken;
         $disk = config('filesystems.default');
-        $trackedTemplate = resource_path('ticket-templates/Ticket.pdf');
+        $trackedTemplate = is_file(resource_path('ticket-templates/tick.pdf'))
+            ? resource_path('ticket-templates/tick.pdf')
+            : resource_path('ticket-templates/Ticket.pdf');
         $publicTemplate = public_path('Ticket.pdf');
         $publicTemplateBackup = public_path('Ticket.pdf.admin-order-actions-backup');
 

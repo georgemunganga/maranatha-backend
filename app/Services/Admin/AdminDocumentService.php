@@ -3,6 +3,7 @@
 namespace App\Services\Admin;
 
 use App\Models\TicketPurchase;
+use App\Services\AppSettingsService;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 use Illuminate\Support\Facades\Storage;
@@ -151,8 +152,11 @@ class AdminDocumentService
     private function ticketTemplatePath(): string
     {
         $candidates = [
+            resource_path('ticket-templates/tick.pdf'),
             resource_path('ticket-templates/Ticket.pdf'),
+            storage_path('app/public/tick.pdf'),
             storage_path('app/public/Ticket.pdf'),
+            public_path('tick.pdf'),
             public_path('Ticket.pdf'),
         ];
 
@@ -171,10 +175,21 @@ class AdminDocumentService
         $holderName = trim((string) ($ticketPurchase->ticket_holder_name ?: $ticketPurchase->buyer_name ?: $ticketPurchase->email));
         $ticketTypeLabel = trim((string) $ticketPurchase->ticket_type_label);
         $priceLabel = $this->formatPriceLabel($ticketPurchase);
+        $platformHost = parse_url((string) config('app.url'), PHP_URL_HOST) ?: 'maranathagi.org';
+        $platformLabel = Str::upper(preg_replace('/^www\./i', '', $platformHost) ?: 'MARANATHAGI.ORG');
+        $supportLine = app(AppSettingsService::class)->sellerDepositPhone();
 
         return [
             'ticketCode' => $ticketCode,
+            'eventTitle' => trim((string) $ticketPurchase->event_title),
             'holderName' => $holderName,
+            'eventDateLabel' => trim((string) $ticketPurchase->date_label),
+            'timeLabel' => trim((string) $ticketPurchase->time_label),
+            'venue' => trim((string) $ticketPurchase->location_label),
+            'ticketTypeLabel' => $ticketTypeLabel,
+            'platformLabel' => $platformLabel,
+            'supportLine' => trim((string) $supportLine),
+            'ticketFee' => $priceLabel,
             'ticketTypePriceLabel' => trim($ticketTypeLabel !== '' ? "{$ticketTypeLabel}: {$priceLabel}" : $priceLabel),
             'qrValue' => implode("\n", array_filter([
                 'MGI Ticket',

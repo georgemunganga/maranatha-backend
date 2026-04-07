@@ -8,23 +8,35 @@ from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import DecodedStreamObject, NameObject
-from reportlab.graphics import renderPDF, renderSVG
+from reportlab.graphics import renderSVG
 from reportlab.graphics.barcode import qr
 from reportlab.graphics.shapes import Drawing
 from reportlab.lib.colors import HexColor
 from reportlab.pdfgen import canvas
 
-
 REFERENCE_WIDTH = 612.0
 REFERENCE_HEIGHT = 198.0
 
-TICKET_NO_BOX = (474.0, 127.0, 116.0, 24.0)
-NAME_BOX = (474.0, 115.0, 116.0, 20.0)
-DETAIL_BOX = (474.0, 58.0, 116.0, 46.0)
-DETAIL_TEXT_BOX = (478.0, 94.0, 108.0, 12.0)
-QR_BOX = (496.0, 39.0, 68.0, 46.0)
+# Re-mapped against the actual PDF artwork.
+# These values keep the left-column fields on the gray stub,
+# place buyer/date/time content inside the intended white/blue areas,
+# and preserve the already-good footer positions.
+BUYER_NAME_BOX = (284.0, 106.0, 152.0, 16.0)
+VENUE_PILL_BOX = (284.0, 66.0, 152.0, 16.0)
 
-TEXT_COLOR = HexColor("#6B0F12")
+RIGHT_DATE_BOX = (485.0, 115.0, 95.0, 16.0)
+RIGHT_TIME_BOX = (485.0, 62.0, 100.0, 16.0)
+
+LEFT_TICKET_TYPE_BOX = (90.0, 156.0, 95.0, 14.0)
+LEFT_DATE_BOX = (83.0, 86.0, 90.0, 13.0)
+LEFT_VENUE_BOX = (83.0, 73.0, 90.0, 13.0)
+LEFT_PLATFORM_BOX = (73.0, 47.0, 90.0, 13.0)
+
+BOTTOM_FEE_BOX = (224.0, 10.0, 95.0, 18.0)
+BOTTOM_TICKET_NO_BOX = (379.0, 10.0, 108.0, 18.0)
+
+BLACK_TEXT = HexColor("#111111")
+WHITE_TEXT = HexColor("#FFFFFF")
 
 
 def scale_box(box: tuple[float, float, float, float], page_width: float, page_height: float):
@@ -50,12 +62,17 @@ def decode_payload(value: str) -> dict[str, str]:
     return {str(key): str(item) for key, item in payload.items()}
 
 
-def fit_font_size(pdf_canvas: canvas.Canvas, text: str, font_name: str, start_size: float, min_size: float, max_width: float) -> float:
+def fit_font_size(
+    pdf_canvas: canvas.Canvas,
+    text: str,
+    font_name: str,
+    start_size: float,
+    min_size: float,
+    max_width: float,
+) -> float:
     size = start_size
-
     while size > min_size and pdf_canvas.stringWidth(text, font_name, size) > max_width:
         size -= 0.25
-
     return max(size, min_size)
 
 
@@ -73,9 +90,35 @@ def draw_centered_text(
     x, y, width, height = scale_box(box, page_width, page_height)
     trimmed = " ".join(text.split()) if text.strip() else "-"
     font_size = fit_font_size(pdf_canvas, trimmed, font_name, start_size, min_size, width - 8)
-
     pdf_canvas.setFont(font_name, font_size)
-    pdf_canvas.drawCentredString(x + (width / 2), y + (height / 2) - (font_size * 0.34) + y_offset, trimmed)
+    pdf_canvas.drawCentredString(
+        x + (width / 2),
+        y + (height / 2) - (font_size * 0.34) + y_offset,
+        trimmed,
+    )
+
+
+def draw_left_text(
+    pdf_canvas: canvas.Canvas,
+    text: str,
+    font_name: str,
+    start_size: float,
+    min_size: float,
+    box: tuple[float, float, float, float],
+    page_width: float,
+    page_height: float,
+    padding_left: float = 0.0,
+    y_offset: float = 0.0,
+):
+    x, y, width, height = scale_box(box, page_width, page_height)
+    trimmed = " ".join(text.split()) if text.strip() else "-"
+    font_size = fit_font_size(pdf_canvas, trimmed, font_name, start_size, min_size, width - max(padding_left, 8))
+    pdf_canvas.setFont(font_name, font_size)
+    pdf_canvas.drawString(
+        x + padding_left,
+        y + (height / 2) - (font_size * 0.34) + y_offset,
+        trimmed,
+    )
 
 
 def build_qr_drawing(qr_value: str, size: float) -> Drawing:
@@ -91,49 +134,121 @@ def build_qr_drawing(qr_value: str, size: float) -> Drawing:
 def build_overlay(page_width: float, page_height: float, payload: dict[str, str]):
     buffer = BytesIO()
     overlay = canvas.Canvas(buffer, pagesize=(page_width, page_height))
-    overlay.setFillColor(TEXT_COLOR)
 
+    overlay.setFillColor(BLACK_TEXT)
+    draw_left_text(
+        overlay,
+        payload.get("holderName", ""),
+        "Helvetica-Bold",
+        12.0,
+        8.0,
+        BUYER_NAME_BOX,
+        page_width,
+        page_height,
+        padding_left=10.0,
+        y_offset=1.0,
+    )
+    draw_left_text(
+        overlay,
+        payload.get("venue", ""),
+        "Helvetica-Bold",
+        10.0,
+        7.0,
+        VENUE_PILL_BOX,
+        page_width,
+        page_height,
+        padding_left=10.0,
+        y_offset=1.0,
+    )
+
+    overlay.setFillColor(WHITE_TEXT)
+    draw_left_text(
+        overlay,
+        payload.get("eventDateLabel", ""),
+        "Helvetica-Bold",
+        11.0,
+        7.0,
+        RIGHT_DATE_BOX,
+        page_width,
+        page_height,
+        y_offset=1.0,
+    )
+    draw_left_text(
+        overlay,
+        payload.get("timeLabel", ""),
+        "Helvetica-Bold",
+        11.0,
+        7.0,
+        RIGHT_TIME_BOX,
+        page_width,
+        page_height,
+        y_offset=1.0,
+    )
+
+    overlay.setFillColor(BLACK_TEXT)
+    draw_left_text(
+        overlay,
+        payload.get("ticketTypeLabel", ""),
+        "Helvetica-Bold",
+        10.5,
+        7.0,
+        LEFT_TICKET_TYPE_BOX,
+        page_width,
+        page_height,
+    )
+    draw_left_text(
+        overlay,
+        payload.get("eventDateLabel", ""),
+        "Helvetica-Bold",
+        10.0,
+        7.0,
+        LEFT_DATE_BOX,
+        page_width,
+        page_height,
+    )
+    draw_left_text(
+        overlay,
+        payload.get("venue", ""),
+        "Helvetica-Bold",
+        8.5,
+        5.5,
+        LEFT_VENUE_BOX,
+        page_width,
+        page_height,
+    )
+    draw_left_text(
+        overlay,
+        payload.get("platformLabel", ""),
+        "Helvetica-Bold",
+        8.5,
+        5.0,
+        LEFT_PLATFORM_BOX,
+        page_width,
+        page_height,
+    )
+
+    draw_centered_text(
+        overlay,
+        payload.get("ticketFee", ""),
+        "Helvetica-Bold",
+        13.0,
+        8.0,
+        BOTTOM_FEE_BOX,
+        page_width,
+        page_height,
+    )
     draw_centered_text(
         overlay,
         payload.get("ticketCode", ""),
         "Helvetica-Bold",
-        13.5,
+        13.0,
         8.0,
-        TICKET_NO_BOX,
+        BOTTOM_TICKET_NO_BOX,
         page_width,
         page_height,
     )
-    draw_centered_text(
-        overlay,
-        payload.get("holderName", ""),
-        "Helvetica-Bold",
-        10.5,
-        6.25,
-        NAME_BOX,
-        page_width,
-        page_height,
-        y_offset=-0.5,
-    )
-    draw_centered_text(
-        overlay,
-        payload.get("ticketTypePriceLabel", ""),
-        "Helvetica-Bold",
-        9.25,
-        6.0,
-        DETAIL_TEXT_BOX,
-        page_width,
-        page_height,
-    )
-
-    qr_value = payload.get("qrValue", payload.get("ticketCode", "")).strip()
-    if qr_value:
-        qr_x, qr_y, qr_width, qr_height = scale_box(QR_BOX, page_width, page_height)
-        qr_size = min(qr_width, qr_height)
-        qr_drawing = build_qr_drawing(qr_value, qr_size)
-        renderPDF.draw(qr_drawing, overlay, qr_x + ((qr_width - qr_size) / 2), qr_y + ((qr_height - qr_size) / 2))
 
     overlay.save()
-
     buffer.seek(0)
     return PdfReader(buffer).pages[0]
 
@@ -147,7 +262,6 @@ def render_ticket_pdf(template_path: Path, payload: dict[str, str]) -> bytes:
             ensure_trailing_whitespace_in_contents(page)
             overlay_page = build_overlay(float(page.mediabox.width), float(page.mediabox.height), payload)
             page.merge_page(overlay_page)
-
         writer.add_page(page)
 
     output = BytesIO()
