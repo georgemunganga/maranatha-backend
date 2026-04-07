@@ -4,12 +4,16 @@ import { AdminShell } from '../components/AdminShell';
 import { AdminContactPage } from '../pages/AdminContactPage';
 import { AdminCustomerDetailPage } from '../pages/AdminCustomerDetailPage';
 import { AdminCustomersPage } from '../pages/AdminCustomersPage';
+import { AdminEventDetailPage } from '../pages/AdminEventDetailPage';
+import { AdminEventsPage } from '../pages/AdminEventsPage';
 import { AdminLoginPage } from '../pages/AdminLoginPage';
 import { AdminManualSalesPage } from '../pages/AdminManualSalesPage';
 import { AdminOverviewPage } from '../pages/AdminOverviewPage';
 import { AdminOrderDetailPage } from '../pages/AdminOrderDetailPage';
 import { AdminOrdersPage } from '../pages/AdminOrdersPage';
 import { AdminPaymentsPage } from '../pages/AdminPaymentsPage';
+import { AdminProductDetailPage } from '../pages/AdminProductDetailPage';
+import { AdminProductsPage } from '../pages/AdminProductsPage';
 import { AdminReportsPage } from '../pages/AdminReportsPage';
 import { AdminSettingsPage } from '../pages/AdminSettingsPage';
 import { AdminTicketDetailPage } from '../pages/AdminTicketDetailPage';
@@ -20,9 +24,9 @@ import { AdminSellersPage } from '../pages/AdminSellersPage';
 function AdminAuthSplash() {
     return (
         <div className="flex min-h-screen items-center justify-center bg-[color:var(--admin-bg)] px-4">
-            <div className="rounded-[1.9rem] border border-[color:var(--admin-border)] bg-[color:var(--admin-surface-strong)] px-6 py-8 text-center shadow-[0_18px_40px_rgba(23,33,38,0.05)]">
+            <div className="rounded-[1.9rem] border border-[color:var(--admin-border)] bg-[color:var(--admin-surface-strong)] px-6 py-8 text-center shadow-[0_18px_40px_rgba(24,0,173,0.10)]">
                 <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-[color:var(--admin-accent)]">
-                    Zangi Admin
+                    MGI Admin
                 </p>
                 <p className="mt-3 text-sm text-[color:var(--admin-muted)]">Opening your workspace...</p>
             </div>
@@ -70,6 +74,10 @@ export function AdminRoutes() {
                 <Route element={<AdminShell />} path="/admin">
                     <Route element={<Navigate replace to="/admin/overview" />} index />
                     <Route element={<AdminOverviewPage />} path="overview" />
+                    <Route element={<AdminProductsPage />} path="products" />
+                    <Route element={<AdminProductDetailPage />} path="products/:productId" />
+                    <Route element={<AdminEventsPage />} path="events" />
+                    <Route element={<AdminEventDetailPage />} path="events/:eventId" />
                     <Route element={<AdminTicketsPage />} path="tickets" />
                     <Route element={<AdminTicketDetailPage />} path="tickets/:ticketId" />
                     <Route element={<AdminTicketValidationPage />} path="tickets/validation" />

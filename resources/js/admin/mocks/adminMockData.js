@@ -5,8 +5,8 @@ const DEFAULT_USED_AT = '2026-03-19T18:20:00';
 
 export const adminEvents = [
     {
-        slug: 'zangi-book-launch-mulungushi-lusaka',
-        title: "Zangi's Flag Book Launch",
+        slug: 'mgi-community-launch-lusaka',
+        title: 'MGI Community Launch',
         date: '2026-05-03',
         dateLabel: 'May 3, 2026',
         timeLabel: '14:00 PM - 16:30 PM',
@@ -24,7 +24,7 @@ export const initialAdminTickets = [
         code: 'ZAN-TK-1001',
         holderName: 'Temwani Daka',
         buyerName: 'Temwani Daka',
-        email: 'temwani@zangi.africa',
+        email: 'temwani@mgi.org',
         phone: '+260971111001',
         eventSlug: 'lusaka-book-launch',
         eventTitle: 'Lusaka Book Launch Evening',
@@ -144,7 +144,7 @@ export const initialAdminTickets = [
         code: 'ZAN-TK-1006',
         holderName: 'Alick Mwila',
         buyerName: 'Alick Mwila',
-        email: 'alick@zangishop.com',
+        email: 'alick@mgi.org',
         phone: '+260971111006',
         eventSlug: 'creative-workshop',
         eventTitle: 'Creative Workshop',

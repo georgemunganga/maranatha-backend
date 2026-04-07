@@ -25,8 +25,8 @@ class BookOrderConfirmationMail extends Mailable
     {
         return new Envelope(
             subject: $this->order->payment_method === 'cash-on-delivery'
-                ? 'We received your Zangi order'
-                : 'Your Zangi order is confirmed',
+                ? 'We received your MGI order'
+                : 'Your MGI order is confirmed',
         );
     }
 

@@ -1,6 +1,5 @@
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
-import zangiLogo from '../../../views/emails/layouts/logo-dark-Zangi.png';
 import { adminSections } from '../config/navigation';
 
 function getNavLinkClass(isActive) {
@@ -15,21 +14,19 @@ function getNavLinkClass(isActive) {
 export function AdminSidebar() {
     return (
         <aside className="hidden border-r border-[color:var(--admin-border)] bg-[color:var(--admin-surface)] px-4 py-5 md:flex md:flex-col">
-            <img
-                    alt="Zangi"
-                    className="h-auto w-32 max-w-full"
-                    src={zangiLogo}
-                />
-            <div className="rounded-[1.9rem] bg-[color:var(--admin-ink)] px-5 py-5 text-[color:var(--admin-surface)] shadow-[0_20px_40px_rgba(23,33,38,0.15)]">
+            <div className="inline-flex w-fit items-center rounded-full border border-[color:var(--admin-border)] bg-white px-4 py-2 text-sm font-semibold tracking-[0.18em] text-[color:var(--admin-accent)]">
+                MGI ADMIN
+            </div>
+            <div className="rounded-[1.9rem] bg-[linear-gradient(145deg,var(--admin-accent)_0%,var(--admin-accent-strong)_68%,var(--admin-secondary)_100%)] px-5 py-5 text-[color:var(--admin-surface-strong)] shadow-[0_24px_48px_rgba(24,0,173,0.28)]">
                 <div className="mt-5 flex items-start gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-[1.2rem] bg-white/10 text-white">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-[1.2rem] bg-white/14 text-white ring-1 ring-white/18">
                         <ShieldCheck className="h-6 w-6" />
                     </div>
                     <div>
-                        <p className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-white/70">
+                        <p className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-white/72">
                             Operations
                         </p>
-                        <h2 className="mt-2 text-2xl font-semibold">Zangi Admin</h2>
+                        <h2 className="mt-2 text-2xl font-semibold">MGI Admin</h2>
                     </div>
                 </div>
             </div>

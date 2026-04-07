@@ -4,6 +4,7 @@ import {
     attachAdminPaymentNote,
     cancelAdminOrder,
     confirmAdminOrderPayment,
+    fetchAdminCatalogProductOptions,
     createAdminManualSale,
     extractApiErrorMessage,
     fetchAdminContactMessages,
@@ -186,6 +187,7 @@ function requireAdminToken(accessToken, message = 'Sign in to continue.') {
 export function AdminMockDataProvider({ children }) {
     const { accessToken, isAuthenticated } = useAdminAuth();
     const [events, setEvents] = useState([]);
+    const [books, setBooks] = useState([]);
     const [tickets, setTickets] = useState([]);
     const [orders, setOrders] = useState([]);
     const [customers, setCustomers] = useState([]);
@@ -198,6 +200,7 @@ export function AdminMockDataProvider({ children }) {
 
     const resetLiveAdminData = () => {
         setEvents([]);
+        setBooks([]);
         setTickets([]);
         setOrders([]);
         setCustomers([]);
@@ -210,6 +213,7 @@ export function AdminMockDataProvider({ children }) {
     const hydrateLiveAdminData = async (token) => {
         const responses = await Promise.allSettled([
             fetchAdminEvents(token),
+            fetchAdminCatalogProductOptions(token),
             fetchAdminOverview(token),
             fetchAdminTickets(token, DEFAULT_LIST_QUERY),
             fetchAdminOrders(token, DEFAULT_LIST_QUERY),
@@ -230,15 +234,17 @@ export function AdminMockDataProvider({ children }) {
             return fallbackValue;
         };
         const eventsResponse = pickValue(0, EMPTY_LIST_RESPONSE, 'Unable to load events right now.');
-        const overviewResponse = pickValue(1, EMPTY_OVERVIEW, 'Unable to load the overview right now.');
-        const ticketResponse = pickValue(2, EMPTY_LIST_RESPONSE, 'Unable to load tickets right now.');
-        const orderResponse = pickValue(3, EMPTY_LIST_RESPONSE, 'Unable to load orders right now.');
-        const customerResponse = pickValue(4, EMPTY_LIST_RESPONSE, 'Unable to load customers right now.');
-        const contactResponse = pickValue(5, EMPTY_LIST_RESPONSE, 'Unable to load contact messages right now.');
-        const paymentResponse = pickValue(6, EMPTY_LIST_RESPONSE, 'Unable to load payments right now.');
+        const booksResponse = pickValue(1, EMPTY_LIST_RESPONSE, 'Unable to load products right now.');
+        const overviewResponse = pickValue(2, EMPTY_OVERVIEW, 'Unable to load the overview right now.');
+        const ticketResponse = pickValue(3, EMPTY_LIST_RESPONSE, 'Unable to load tickets right now.');
+        const orderResponse = pickValue(4, EMPTY_LIST_RESPONSE, 'Unable to load orders right now.');
+        const customerResponse = pickValue(5, EMPTY_LIST_RESPONSE, 'Unable to load customers right now.');
+        const contactResponse = pickValue(6, EMPTY_LIST_RESPONSE, 'Unable to load contact messages right now.');
+        const paymentResponse = pickValue(7, EMPTY_LIST_RESPONSE, 'Unable to load payments right now.');
 
         return {
             events: (eventsResponse?.data ?? []).length > 0 ? eventsResponse.data : mockAdminEvents,
+            books: (booksResponse?.data ?? []).length > 0 ? booksResponse.data : adminBooks,
             overview: normalizeOverviewData(overviewResponse),
             tickets: (ticketResponse.data ?? []).map(normalizeTicketRecord),
             orders: (orderResponse.data ?? []).map(normalizeOrderRecord),
@@ -251,6 +257,7 @@ export function AdminMockDataProvider({ children }) {
 
     const applyHydratedLiveAdminData = (snapshot) => {
         setEvents(snapshot.events);
+        setBooks(snapshot.books);
         setOverview(snapshot.overview);
         setTickets(snapshot.tickets);
         setOrders(snapshot.orders);
@@ -551,9 +558,9 @@ export function AdminMockDataProvider({ children }) {
             value={{
                 events,
                 ticketEvents,
-                books: adminBooks,
+                books,
                 overview,
-                defaultManualSaleForm: getDefaultManualSaleForm(events, adminBooks),
+                defaultManualSaleForm: getDefaultManualSaleForm(events, books),
                 customers,
                 contactMessages,
                 orders,

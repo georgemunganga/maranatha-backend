@@ -34,12 +34,12 @@ export function AdminHeader() {
         <header className="sticky top-0 z-20 border-b border-[color:var(--admin-border)] bg-[color:var(--admin-surface)]/92 backdrop-blur">
             <div className="flex items-center justify-between gap-4 px-4 py-4 md:px-8 lg:px-10">
                 <div className="min-w-0 flex items-center gap-3">
-                    <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-[1.15rem] bg-white text-[color:var(--admin-accent)] shadow-sm md:flex">
+                    <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-[1.15rem] border border-[color:var(--admin-border)] bg-[color:var(--admin-accent-soft)] text-[color:var(--admin-accent)] shadow-sm md:flex">
                         <ActiveIcon className="h-6 w-6" />
                     </div>
                     <div className="min-w-0">
                         <p className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-[color:var(--admin-accent)]">
-                            Zangi Admin
+                            MGI Admin
                         </p>
                         <h1 className="mt-1 truncate text-xl font-semibold text-[color:var(--admin-ink)] md:text-2xl">
                             {activeSection.label}

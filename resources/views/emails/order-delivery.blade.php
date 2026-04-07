@@ -1,4 +1,4 @@
-@extends('emails.layouts.zangi-brand')
+@extends('emails.layouts.mgi-brand')
 
 @section('preheader', $hasAttachment ? 'Your digital book is attached to this email.' : 'Your order details are included in this email.')
 @section('eyebrow', $hasAttachment ? 'Digital Delivery' : 'Order Update')
@@ -13,7 +13,7 @@
     @if ($hasAttachment)
         Your digital book is attached to this email together with the order summary below.
     @else
-        Here is the latest order summary and fulfillment status for your Zangi purchase.
+        Here is the latest order summary and fulfillment status for your MGI purchase.
     @endif
 </p>
 
@@ -56,8 +56,8 @@
 </div>
 
 @if ($hasAttachment)
-<div style="margin:0 0 24px;border-left:4px solid #0f766e;border-radius:0 18px 18px 0;background-color:#ecfeff;padding:16px 18px;">
-    <p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#0f766e;">
+<div style="margin:0 0 24px;border-left:4px solid #d7263d;border-radius:0 18px 18px 0;background-color:#fde7ea;padding:16px 18px;">
+    <p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#d7263d;">
         Attached file
     </p>
     <p style="margin:0;font-size:15px;line-height:26px;color:#155e75;">

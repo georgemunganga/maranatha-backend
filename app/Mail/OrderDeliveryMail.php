@@ -25,8 +25,8 @@ class OrderDeliveryMail extends Mailable
     {
         return new Envelope(
             subject: $this->attachmentPayload
-                ? 'Your Zangi digital book has been sent'
-                : 'Your Zangi order details have been sent',
+                ? 'Your MGI digital book has been sent'
+                : 'Your MGI order details have been sent',
         );
     }
 

@@ -6,6 +6,7 @@ use App\Models\PaymentIntent;
 use App\Models\PortalUser;
 use App\Models\Seller;
 use App\Models\TicketPurchase;
+use App\Services\AppSettingsService;
 use App\Services\CatalogService;
 use App\Services\CheckoutService;
 use App\Services\LencoService;
@@ -17,11 +18,8 @@ use RuntimeException;
 
 class SellerCheckoutService
 {
-    public const MANUAL_DEPOSIT_PHONE = '+260972931526';
-    private const WALK_IN_EMAIL_DOMAIN = 'walkin.zangi.local';
-    private const EVENT_URL_PREFIX = 'https://www.zangisworld.com/events';
-
     public function __construct(
+        private readonly AppSettingsService $appSettingsService,
         private readonly CatalogService $catalogService,
         private readonly CheckoutService $checkoutService,
         private readonly LencoService $lencoService,
@@ -32,7 +30,7 @@ class SellerCheckoutService
     {
         return DB::transaction(function () use ($seller, $payload): array {
             [$event, $ticketType] = $this->resolveTicketOffer(
-                (string) ($payload['eventId'] ?? 'zangi-book-launch-mulungushi-lusaka'),
+                (string) ($payload['eventId'] ?? $this->defaultEventSlug()),
                 (string) $payload['ticketTypeId'],
             );
 
@@ -99,7 +97,7 @@ class SellerCheckoutService
     {
         return DB::transaction(function () use ($seller, $payload): array {
             [$event, $ticketType] = $this->resolveTicketOffer(
-                (string) ($payload['eventId'] ?? 'zangi-book-launch-mulungushi-lusaka'),
+                (string) ($payload['eventId'] ?? $this->defaultEventSlug()),
                 (string) $payload['ticketTypeId'],
             );
 
@@ -114,7 +112,7 @@ class SellerCheckoutService
                 [
                     'status' => 'paid',
                     'confirmed_by' => $seller->code,
-                    'deposit_phone' => self::MANUAL_DEPOSIT_PHONE,
+                    'deposit_phone' => $this->appSettingsService->sellerDepositPhone(),
                     'deposit_reference' => $this->normalizeOptionalString($payload['depositReference'] ?? null),
                     'deposit_note' => $this->normalizeOptionalString($payload['depositNote'] ?? null),
                 ],
@@ -159,6 +157,9 @@ class SellerCheckoutService
         $ticketPurchase = TicketPurchase::query()->create([
             'reference' => $this->makeReference('ZT'),
             'portal_user_id' => $portalUser?->id,
+            'event_id' => $event['id'] ?? null,
+            'event_ticket_type_id' => $ticketType['catalog_ticket_type_id'] ?? null,
+            'event_ticket_round_id' => $ticketType['pricing_round_id'] ?? null,
             'seller_id' => $seller->id,
             'seller_code' => $seller->code,
             'buyer_type' => $buyerType,
@@ -177,7 +178,7 @@ class SellerCheckoutService
             'ticket_holder_name' => $buyerName,
             'buyer_name' => $buyerName,
             'quantity' => $quantity,
-            'currency' => 'ZMW',
+            'currency' => $this->appSettingsService->siteCurrency(),
             'unit_price' => $unitPrice,
             'total' => $total,
             'status' => 'Pending',
@@ -196,7 +197,7 @@ class SellerCheckoutService
             'purchase_id' => $ticketPurchase->id,
             'buyer_type' => $buyerType,
             'email' => $storedEmail,
-            'currency' => 'ZMW',
+            'currency' => $this->appSettingsService->siteCurrency(),
             'amount' => $total,
             'payment_method' => $paymentMethod,
             'status' => $paymentStatus,
@@ -312,18 +313,23 @@ class SellerCheckoutService
     private function shareContext(array $event): array
     {
         $eventUrl = $this->eventUrl((string) $event['slug']);
-        $eventTitle = (string) ($event['title'] ?? "Zangi's Flag Book Launch");
+        $eventTitle = (string) ($event['title'] ?? 'MGI Event');
 
         return [
             'eventUrl' => $eventUrl,
-            'depositPhone' => self::MANUAL_DEPOSIT_PHONE,
+            'depositPhone' => $this->appSettingsService->sellerDepositPhone(),
             'whatsAppText' => "Buy your ticket for {$eventTitle}: {$eventUrl}",
         ];
     }
 
     private function eventUrl(string $slug): string
     {
-        return rtrim(self::EVENT_URL_PREFIX, '/').'/'.ltrim($slug, '/');
+        return rtrim((string) config('app.url'), '/').'/events/'.ltrim($slug, '/');
+    }
+
+    private function defaultEventSlug(): string
+    {
+        return $this->catalogService->defaultEventSlug() ?? 'event';
     }
 
     private function resolveGuestEmail(string $phone, string $buyerName): string
@@ -331,12 +337,12 @@ class SellerCheckoutService
         $seed = preg_replace('/[^0-9]/', '', $phone) ?: Str::slug($buyerName, '-');
         $seed = $seed !== '' ? $seed : Str::lower(Str::random(10));
 
-        return "walkin-{$seed}@".self::WALK_IN_EMAIL_DOMAIN;
+        return "walkin-{$seed}@".$this->appSettingsService->walkInEmailDomain();
     }
 
     private function isGuestEmail(string $email): bool
     {
-        return Str::endsWith(Str::lower($email), '@'.self::WALK_IN_EMAIL_DOMAIN);
+        return Str::endsWith(Str::lower($email), '@'.$this->appSettingsService->walkInEmailDomain());
     }
 
     private function normalizeEmail(string $value): string

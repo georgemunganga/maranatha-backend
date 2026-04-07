@@ -14,16 +14,21 @@
 }
 
 :root {
-    --admin-bg: #ebe7df;
-    --admin-surface: #f9f7f2;
-    --admin-surface-soft: #f2ede4;
+    --admin-bg: #eef1ff;
+    --admin-surface: #f6f8ff;
+    --admin-surface-soft: #e6ebff;
     --admin-surface-strong: #ffffff;
-    --admin-border: #d6d0c4;
-    --admin-ink: #172126;
-    --admin-muted: #5e6a72;
-    --admin-accent: #8a4b2f;
-    --admin-accent-soft: #f2e3db;
-    --admin-overlay: rgba(23, 33, 38, 0.34);
+    --admin-border: #cfd5f4;
+    --admin-ink: #16203f;
+    --admin-muted: #5f6888;
+    --admin-accent: #1800ad;
+    --admin-accent-soft: #e4e0ff;
+    --admin-accent-strong: #10007f;
+    --admin-accent-light: #efeefe;
+    --admin-secondary: #d7263d;
+    --admin-secondary-soft: #fde7ea;
+    --admin-secondary-strong: #a6172f;
+    --admin-overlay: rgba(16, 20, 52, 0.34);
 }
 
 #admin-root {

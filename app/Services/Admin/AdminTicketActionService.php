@@ -231,7 +231,7 @@ class AdminTicketActionService
             return false;
         }
 
-        return ! Str::endsWith($normalizedEmail, '@walkin.zangi.local');
+        return ! Str::endsWith($normalizedEmail, '@walkin.mgi.local');
     }
 
     private function isExpired(TicketPurchase $ticketPurchase, string $normalizedStatus): bool

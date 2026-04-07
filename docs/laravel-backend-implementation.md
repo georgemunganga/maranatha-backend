@@ -1,8 +1,8 @@
-# Zangi Laravel Backend Implementation Blueprint
+# MGI Laravel Backend Implementation Blueprint
 
 ## Purpose
 
-This backend owns only the transactional layer for Zangi:
+This backend owns only the transactional layer for MGI:
 
 - portal auth and OTP
 - book checkout
@@ -19,7 +19,7 @@ The public catalog stays static in the frontend. Laravel must not expose CRUD or
 - Framework: Laravel 12
 - Auth: bearer tokens with Sanctum
 - OTP: six-digit email OTP, server-generated, 10-minute expiry
-- Catalog validation: read-only mirror in `config/zangi_catalog.php`
+- Catalog validation: read-only mirror in `config/mgi_catalog.php`
 - Currency rules:
   - ZMW for Zambia
   - USD for international
@@ -59,7 +59,7 @@ The public catalog stays static in the frontend. Laravel must not expose CRUD or
 
 ## Read-only catalog mirror
 
-Create `config/zangi_catalog.php` with:
+Create `config/mgi_catalog.php` with:
 
 - books keyed by slug
 - each book containing title, allowed formats, base USD prices, and allowed buyer roles
@@ -115,7 +115,7 @@ This config is the server-side validation source for checkout. The frontend disp
 ### Book checkout
 
 1. Frontend submits product slug, format, quantity, buyer details, currency, payment method.
-2. Backend validates against `zangi_catalog` and computes totals.
+2. Backend validates against `mgi_catalog` and computes totals.
 3. If COD:
    - create order immediately
    - mark payment status `Pending on Delivery`
@@ -151,7 +151,7 @@ This config is the server-side validation source for checkout. The frontend disp
 
 ## Default environment setup
 
-- Database: use the available `zangi` database
+- Database: use the available `maranatha_maranatha` database
 - Mail: real mail transport for OTP delivery in non-local environments
 - Queue: database queue for OTP email and payment follow-up jobs
 - Filesystem: local/private disk for digital books and ticket passes
@@ -169,7 +169,7 @@ This config is the server-side validation source for checkout. The frontend disp
 The Laravel scaffold has now been converted into a transactional backend foundation with:
 
 - `routes/api.php` wiring for auth, checkout, payments, portal, contact, and newsletter
-- read-only catalog validation in `config/zangi_catalog.php`
+- read-only catalog validation in `config/mgi_catalog.php`
 - transactional migrations for:
   - `portal_users`
   - `portal_otp_challenges`
@@ -200,9 +200,9 @@ The backend supports both:
 
 This lets the current React checkout keep working against Laravel once the frontend API base URL is pointed to this backend.
 
-## MySQL `zangi` setup
+## MySQL `mgi` setup
 
-Update `.env` to use the local MySQL `zangi` database:
+Update `.env` to use the local MySQL `mgi` database:
 
 ```env
 APP_URL=http://localhost:8000
@@ -210,7 +210,7 @@ APP_URL=http://localhost:8000
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=zangi
+DB_DATABASE=maranatha_maranatha
 DB_USERNAME=root
 DB_PASSWORD=
 
@@ -220,7 +220,7 @@ MAIL_HOST=127.0.0.1
 MAIL_PORT=2525
 MAIL_USERNAME=null
 MAIL_PASSWORD=null
-MAIL_FROM_ADDRESS="noreply@zangi.local"
+MAIL_FROM_ADDRESS="noreply@maranathagi.org"
 MAIL_FROM_NAME="${APP_NAME}"
 
 LENCO_PUBLIC_KEY=your_lenco_public_key

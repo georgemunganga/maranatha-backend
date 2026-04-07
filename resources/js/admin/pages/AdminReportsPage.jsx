@@ -174,7 +174,7 @@ export function AdminReportsPage() {
                                 <p className="text-sm font-semibold text-[color:var(--admin-ink)]">{item.format} export</p>
                                 <p className="mt-2 text-sm leading-6 text-[color:var(--admin-muted)]">{item.description}</p>
                                 <button
-                                    className="mt-4 inline-flex items-center justify-center rounded-2xl bg-[color:var(--admin-ink)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-black disabled:cursor-not-allowed disabled:opacity-70"
+                                    className="mt-4 inline-flex items-center justify-center rounded-2xl bg-[color:var(--admin-accent)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[color:var(--admin-accent-strong)] disabled:cursor-not-allowed disabled:opacity-70"
                                     disabled={exportingFormat !== '' && exportingFormat !== item.format.toLowerCase()}
                                     onClick={() => handleExport(item.format.toLowerCase())}
                                     type="button"

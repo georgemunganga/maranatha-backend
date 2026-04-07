@@ -1,10 +1,12 @@
 import {
     ArrowRightLeft,
     BarChart3,
+    BookOpen,
     ClipboardList,
     CreditCard,
     LayoutDashboard,
     MessageSquareMore,
+    CalendarDays,
     ScanLine,
     Settings2,
     ShoppingCart,
@@ -20,6 +22,22 @@ export const adminSections = [
         href: '/admin/overview',
         icon: LayoutDashboard,
         summary: 'Daily activity',
+    },
+    {
+        key: 'products',
+        label: 'Products',
+        shortLabel: 'Products',
+        href: '/admin/products',
+        icon: BookOpen,
+        summary: 'Catalog items',
+    },
+    {
+        key: 'events',
+        label: 'Events',
+        shortLabel: 'Events',
+        href: '/admin/events',
+        icon: CalendarDays,
+        summary: 'Event setup',
     },
     {
         key: 'tickets',
@@ -160,6 +178,34 @@ export const pageBlueprints = {
             'Status badges',
             'Receipts',
             'Order history',
+        ],
+    },
+    products: {
+        title: 'Products',
+        description: 'Manage catalog products and variants.',
+        primaryItems: [
+            'Browse books and future product types',
+            'Open product detail pages',
+            'Create and edit variants',
+        ],
+        deliveryItems: [
+            'Grid or list layouts',
+            'Status filters',
+            'Variant pricing and fulfillment',
+        ],
+    },
+    events: {
+        title: 'Events',
+        description: 'Manage events, ticket types, and pricing rounds.',
+        primaryItems: [
+            'Browse upcoming and past events',
+            'Edit event details',
+            'Configure ticket types and rounds',
+        ],
+        deliveryItems: [
+            'Default event control',
+            'Round scheduling',
+            'Ticket configuration',
         ],
     },
     customers: {

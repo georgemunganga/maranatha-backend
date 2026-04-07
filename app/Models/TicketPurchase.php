@@ -13,6 +13,9 @@ class TicketPurchase extends Model
     protected $fillable = [
         'reference',
         'portal_user_id',
+        'event_id',
+        'event_ticket_type_id',
+        'event_ticket_round_id',
         'seller_id',
         'seller_code',
         'buyer_type',
@@ -64,5 +67,20 @@ class TicketPurchase extends Model
     public function seller(): BelongsTo
     {
         return $this->belongsTo(Seller::class);
+    }
+
+    public function event(): BelongsTo
+    {
+        return $this->belongsTo(CatalogEvent::class, 'event_id');
+    }
+
+    public function eventTicketType(): BelongsTo
+    {
+        return $this->belongsTo(CatalogEventTicketType::class, 'event_ticket_type_id');
+    }
+
+    public function eventTicketRound(): BelongsTo
+    {
+        return $this->belongsTo(CatalogEventTicketRound::class, 'event_ticket_round_id');
     }
 }

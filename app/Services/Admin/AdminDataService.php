@@ -10,14 +10,13 @@ use App\Models\TicketPurchase;
 use App\Models\ContactMessageReply;
 use Illuminate\Support\Str;
 use App\Models\ContactMessage;
+use App\Services\AppSettingsService;
 use App\Services\CatalogService;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Storage;
 
 class AdminDataService
 {
-    private const WALK_IN_EMAIL_DOMAIN = 'walkin.zangi.local';
-
     private ?Collection $bookOrders = null;
     private ?Collection $ticketPurchases = null;
     private ?Collection $paymentIntents = null;
@@ -30,6 +29,7 @@ class AdminDataService
     private ?Collection $paymentRecords = null;
 
     public function __construct(
+        private readonly AppSettingsService $appSettingsService,
         private readonly CatalogService $catalogService,
     ) {
     }
@@ -716,7 +716,7 @@ class AdminDataService
 
     private function upcomingEvents(): array
     {
-        return collect(config('zangi_catalog.events', []))
+        return collect($this->catalogService->activeEvents())
             ->map(function (array $event): array {
                 return [
                     'slug' => $event['slug'],
@@ -742,7 +742,7 @@ class AdminDataService
 
     public function eventsWithTicketTypes(): array
     {
-        return collect(config('zangi_catalog.events', []))
+        return collect($this->catalogService->activeEvents())
             ->map(function (array $event): array {
                 $salesConfig = $event['ticket_sales'] ?? [];
                 $ticketTypes = collect($event['ticket_types'] ?? [])
@@ -1141,7 +1141,7 @@ class AdminDataService
     {
         $normalizedEmail = Str::lower(trim((string) $email));
 
-        if ($normalizedEmail === '' || str_ends_with($normalizedEmail, '@'.self::WALK_IN_EMAIL_DOMAIN)) {
+        if ($normalizedEmail === '' || str_ends_with($normalizedEmail, '@'.$this->appSettingsService->walkInEmailDomain())) {
             return null;
         }
 
@@ -1159,7 +1159,7 @@ class AdminDataService
 
     private function formatCurrency(float|int $amount, ?string $currency = null): string
     {
-        $currency = $currency ?: strtoupper((string) config('zangi_catalog.currency.site', 'ZMW'));
+        $currency = $currency ?: $this->appSettingsService->siteCurrency();
 
         return "{$currency} ".number_format((float) $amount, 2);
     }

@@ -177,7 +177,7 @@ class AdminDocumentService
             'holderName' => $holderName,
             'ticketTypePriceLabel' => trim($ticketTypeLabel !== '' ? "{$ticketTypeLabel}: {$priceLabel}" : $priceLabel),
             'qrValue' => implode("\n", array_filter([
-                'Zangi Ticket',
+                'MGI Ticket',
                 "Code: {$ticketCode}",
                 $holderName !== '' ? "Name: {$holderName}" : null,
                 $ticketTypeLabel !== '' ? "Type: {$ticketTypeLabel}" : null,

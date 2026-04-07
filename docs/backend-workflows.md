@@ -1,4 +1,4 @@
-# Zangi Backend Workflows
+# MGI Backend Workflows
 
 ## 1. Portal signup and login
 
@@ -29,7 +29,7 @@
    - format
    - buyer type
    - allowed payment method
-   - server-side price using `config/zangi_catalog.php`
+   - server-side price using `config/mgi_catalog.php`
 3. Laravel creates:
    - pending `orders` row
    - pending `payment_intents` row

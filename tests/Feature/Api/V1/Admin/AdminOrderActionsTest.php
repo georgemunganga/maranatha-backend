@@ -36,7 +36,7 @@ class AdminOrderActionsTest extends TestCase
         $created = $this->withToken($token)->postJson('/api/v1/admin/manual-sales', [
             'customerMode' => 'walk_in',
             'saleType' => 'book',
-            'bookSlug' => 'zangi-flag-of-kindness',
+            'bookSlug' => 'mgi-community-resource-guide',
             'bookFormat' => 'Hardcopy',
             'buyerName' => 'Order Action Buyer',
             'email' => 'order-actions@example.com',
@@ -76,7 +76,7 @@ class AdminOrderActionsTest extends TestCase
         $pending = $this->withToken($token)->postJson('/api/v1/admin/manual-sales', [
             'customerMode' => 'walk_in',
             'saleType' => 'ticket',
-            'eventSlug' => 'zangi-book-launch-mulungushi-lusaka',
+            'eventSlug' => 'mgi-community-launch-lusaka',
             'ticketType' => 'VIP',
             'buyerName' => 'Cancel Buyer',
             'email' => 'cancel@example.com',
@@ -96,7 +96,7 @@ class AdminOrderActionsTest extends TestCase
         $paid = $this->withToken($token)->postJson('/api/v1/admin/manual-sales', [
             'customerMode' => 'walk_in',
             'saleType' => 'ticket',
-            'eventSlug' => 'zangi-book-launch-mulungushi-lusaka',
+            'eventSlug' => 'mgi-community-launch-lusaka',
             'ticketType' => 'VIP',
             'buyerName' => 'Refund Buyer',
             'email' => 'refund-order@example.com',
@@ -131,7 +131,7 @@ class AdminOrderActionsTest extends TestCase
         $digitalBook = $this->withToken($token)->postJson('/api/v1/admin/manual-sales', [
             'customerMode' => 'walk_in',
             'saleType' => 'book',
-            'bookSlug' => 'zangi-flag-of-kindness',
+            'bookSlug' => 'mgi-community-resource-guide',
             'bookFormat' => 'Digital',
             'buyerName' => 'Digital Buyer',
             'email' => 'digital-book@example.com',
@@ -144,7 +144,7 @@ class AdminOrderActionsTest extends TestCase
             'relationshipType' => 'Walk-in',
         ])->assertCreated();
 
-        $digitalPath = 'downloads/books/zangi-flag-of-kindness.pdf';
+        $digitalPath = 'downloads/books/mgi-community-resource-guide.pdf';
         Storage::disk($disk)->put($digitalPath, '%PDF-1.4 fake book');
 
         $this->withToken($token)->postJson("/api/v1/admin/orders/{$digitalBook->json('order.id')}/resend")
@@ -159,7 +159,7 @@ class AdminOrderActionsTest extends TestCase
         $ticketSale = $this->withToken($token)->postJson('/api/v1/admin/manual-sales', [
             'customerMode' => 'walk_in',
             'saleType' => 'ticket',
-            'eventSlug' => 'zangi-book-launch-mulungushi-lusaka',
+            'eventSlug' => 'mgi-community-launch-lusaka',
             'ticketType' => 'VIP',
             'buyerName' => 'Ticket Buyer',
             'email' => 'ticket-buyer@example.com',
@@ -183,7 +183,7 @@ class AdminOrderActionsTest extends TestCase
         $hardcopyBook = $this->withToken($token)->postJson('/api/v1/admin/manual-sales', [
             'customerMode' => 'walk_in',
             'saleType' => 'book',
-            'bookSlug' => 'zangi-flag-of-kindness',
+            'bookSlug' => 'mgi-community-resource-guide',
             'bookFormat' => 'Hardcopy',
             'buyerName' => 'Hardcopy Buyer',
             'email' => 'hardcopy-book@example.com',
@@ -234,7 +234,7 @@ class AdminOrderActionsTest extends TestCase
             $ticketSale = $this->withToken($token)->postJson('/api/v1/admin/manual-sales', [
                 'customerMode' => 'walk_in',
                 'saleType' => 'ticket',
-                'eventSlug' => 'zangi-book-launch-mulungushi-lusaka',
+                'eventSlug' => 'mgi-community-launch-lusaka',
                 'ticketType' => 'VIP',
                 'buyerName' => 'Tracked Template Buyer',
                 'email' => 'tracked-template@example.com',

@@ -25,7 +25,7 @@ class TicketPassMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your Zangi ticket has been sent',
+            subject: 'Your MGI ticket has been sent',
         );
     }
 

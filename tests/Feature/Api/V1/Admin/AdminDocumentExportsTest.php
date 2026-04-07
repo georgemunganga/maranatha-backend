@@ -37,7 +37,7 @@ class AdminDocumentExportsTest extends TestCase
         $created = $this->withToken($token)->postJson('/api/v1/admin/manual-sales', [
             'customerMode' => 'walk_in',
             'saleType' => 'ticket',
-            'eventSlug' => 'zangi-book-launch-mulungushi-lusaka',
+            'eventSlug' => 'mgi-community-launch-lusaka',
             'ticketType' => 'VIP',
             'buyerName' => 'Document Ticket Buyer',
             'email' => 'ticket-doc@example.com',
@@ -86,7 +86,7 @@ class AdminDocumentExportsTest extends TestCase
         $created = $this->withToken($token)->postJson('/api/v1/admin/manual-sales', [
             'customerMode' => 'walk_in',
             'saleType' => 'book',
-            'bookSlug' => 'zangi-flag-of-kindness',
+            'bookSlug' => 'mgi-community-resource-guide',
             'bookFormat' => 'Hardcopy',
             'buyerName' => 'Document Book Buyer',
             'email' => 'book-doc@example.com',
@@ -129,7 +129,7 @@ class AdminDocumentExportsTest extends TestCase
 
     private function extractPdfText(string $pdfBinary): string
     {
-        $temporaryPath = tempnam(sys_get_temp_dir(), 'zangi-ticket-pass-');
+        $temporaryPath = tempnam(sys_get_temp_dir(), 'mgi-ticket-pass-');
         file_put_contents($temporaryPath, $pdfBinary);
 
         $process = new Process([

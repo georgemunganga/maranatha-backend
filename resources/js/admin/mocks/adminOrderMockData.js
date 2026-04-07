@@ -1,7 +1,7 @@
 export const adminBooks = [
     {
-        slug: 'zangi-flag-of-kindness',
-        title: 'Zangi: The Flag of Kindness',
+        slug: 'mgi-community-resource-guide',
+        title: 'MGI Community Resource Guide',
         allowedBuyerTypes: ['Individual', 'Corporate', 'Wholesale'],
         formats: [
             {
@@ -17,8 +17,8 @@ export const adminBooks = [
         ],
     },
     {
-        slug: 'zangi-adventure-activity-book',
-        title: 'Zangi Adventure Activity Book',
+        slug: 'mgi-youth-activity-book',
+        title: 'MGI Youth Activity Book',
         allowedBuyerTypes: ['Individual', 'Corporate', 'Wholesale'],
         formats: [
             {
@@ -49,7 +49,7 @@ export const initialAdminOrders = [
         customerName: 'Temwani Daka',
         customerType: 'Individual',
         relationshipType: 'Existing',
-        email: 'temwani@zangi.africa',
+        email: 'temwani@mgi.org',
         phone: '+260971111001',
         currency: 'ZMW',
         total: 850,
@@ -98,7 +98,7 @@ export const initialAdminOrders = [
         createdAt: '2026-03-18T18:15:00',
         notes: 'Digital delivery confirmed.',
         fulfillment: 'Digital book sent by email.',
-        lines: [{ kind: 'book', label: 'Zangi: The Flag of Kindness - Digital', quantity: 1, unitPrice: 300 }],
+        lines: [{ kind: 'book', label: 'MGI Community Resource Guide - Digital', quantity: 1, unitPrice: 300 }],
         linkedTicketIds: [],
     },
     {
@@ -112,7 +112,7 @@ export const initialAdminOrders = [
         customerName: 'Alick Mwila',
         customerType: 'Walk-in',
         relationshipType: 'Walk-in',
-        email: 'alick@zangishop.com',
+        email: 'alick@mgi.org',
         phone: '+260971111006',
         currency: 'ZMW',
         total: 420,
@@ -163,7 +163,7 @@ export const initialAdminOrders = [
         fulfillment: 'No fulfillment issued.',
         lines: [
             { kind: 'ticket', label: 'VIP Signing Session - VIP', quantity: 1, unitPrice: 950 },
-            { kind: 'book', label: 'Zangi: The Flag of Kindness - Digital', quantity: 1, unitPrice: 300 },
+            { kind: 'book', label: 'MGI Community Resource Guide - Digital', quantity: 1, unitPrice: 300 },
         ],
         linkedTicketIds: ['ticket_1007'],
     },

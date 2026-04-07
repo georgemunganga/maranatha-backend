@@ -1,4 +1,4 @@
-# Zangi Admin Dashboard UI-First Plan
+# MGI Admin Dashboard UI-First Plan
 
 ## Summary
 
@@ -62,7 +62,7 @@
 ## UX Direction
 
 - Minimal and data-first
-- Quiet neutral surfaces with restrained Zangi accent usage
+- Quiet neutral surfaces with restrained MGI accent usage
 - Compact spacing and strong typography
 - Table-first on desktop, card-first on mobile where needed
 - Shared loading, empty, success, and error patterns across all admin pages
@@ -602,8 +602,8 @@ If the decision is to implement the admin UI inside this Laravel repo, the build
 
 ### Phase 0: Frontend Bootstrap Inside Laravel
 
-- [ ] Add React dependencies to [`package.json`](C:/Users/Greenwebb/Desktop/Projects/zangi/codebase/backend/package.json)
-- [ ] Add the React Vite plugin to [`vite.config.js`](C:/Users/Greenwebb/Desktop/Projects/zangi/codebase/backend/vite.config.js)
+- [ ] Add React dependencies to [`package.json`](C:/Users/Greenwebb/Desktop/Projects/mgi/codebase/backend/package.json)
+- [ ] Add the React Vite plugin to [`vite.config.js`](C:/Users/Greenwebb/Desktop/Projects/mgi/codebase/backend/vite.config.js)
 - [ ] Create `resources/js/admin/main.jsx`
 - [ ] Create `resources/js/admin/App.jsx`
 - [ ] Create `resources/js/admin/routes/`
@@ -638,7 +638,7 @@ If the decision is to implement the admin UI inside this Laravel repo, the build
 
 ### Phase 3: Admin Auth and Read APIs
 
-- [ ] Add `/api/v1/admin/auth/*` routes in [`routes/api.php`](C:/Users/Greenwebb/Desktop/Projects/zangi/codebase/backend/routes/api.php)
+- [ ] Add `/api/v1/admin/auth/*` routes in [`routes/api.php`](C:/Users/Greenwebb/Desktop/Projects/mgi/codebase/backend/routes/api.php)
 - [ ] Add `AdminUser` model and `admin_users` migration
 - [ ] Add admin auth controllers in `app/Http/Controllers/Api/V1/Admin/`
 - [ ] Add admin request validation in `app/Http/Requests/Admin/`
@@ -668,8 +668,8 @@ If the decision is to implement the admin UI inside this Laravel repo, the build
 
 ### Backend work in this repo
 
-- [ ] Update [`routes/api.php`](C:/Users/Greenwebb/Desktop/Projects/zangi/codebase/backend/routes/api.php) with `/api/v1/admin/*` route groups
-- [ ] Add [`app/Models/AdminUser.php`](C:/Users/Greenwebb/Desktop/Projects/zangi/codebase/backend/app/Models/AdminUser.php)
+- [ ] Update [`routes/api.php`](C:/Users/Greenwebb/Desktop/Projects/mgi/codebase/backend/routes/api.php) with `/api/v1/admin/*` route groups
+- [ ] Add [`app/Models/AdminUser.php`](C:/Users/Greenwebb/Desktop/Projects/mgi/codebase/backend/app/Models/AdminUser.php)
 - [ ] Add `database/migrations/*_create_admin_users_table.php`
 - [ ] Add admin auth controllers under `app/Http/Controllers/Api/V1/Admin/`
 - [ ] Add admin domain controllers under `app/Http/Controllers/Api/V1/Admin/`
@@ -712,8 +712,8 @@ If the decision is to implement the admin UI inside this Laravel repo, the build
 The repo does not currently contain React. If the decision is to host the admin UI here instead of a separate frontend repo, this bootstrap work is required first.
 
 - [ ] Add `react`, `react-dom`, `react-router-dom`, and `@vitejs/plugin-react`
-- [ ] Update [`package.json`](C:/Users/Greenwebb/Desktop/Projects/zangi/codebase/backend/package.json) with React dependencies and scripts if needed
-- [ ] Update [`vite.config.js`](C:/Users/Greenwebb/Desktop/Projects/zangi/codebase/backend/vite.config.js) to use the React Vite plugin
+- [ ] Update [`package.json`](C:/Users/Greenwebb/Desktop/Projects/mgi/codebase/backend/package.json) with React dependencies and scripts if needed
+- [ ] Update [`vite.config.js`](C:/Users/Greenwebb/Desktop/Projects/mgi/codebase/backend/vite.config.js) to use the React Vite plugin
 - [ ] Create a React entrypoint such as `resources/js/admin/main.jsx`
 - [ ] Create a React app root such as `resources/js/admin/App.jsx`
 - [ ] Create `resources/js/admin/routes/`

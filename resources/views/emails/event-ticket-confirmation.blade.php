@@ -1,10 +1,10 @@
-@extends('emails.layouts.zangi-brand')
+@extends('emails.layouts.mgi-brand')
 
 @php
     $portalUrl = rtrim((string) env('FRONTEND_URL', config('app.url')), '/') . '/portal/login?email=' . urlencode($portalUser->email) . '&ticket=' . $ticketPurchase->id;
 @endphp
 
-@section('preheader', 'Your Zangi event ticket is ready in the portal.')
+@section('preheader', 'Your MGI event ticket is ready in the portal.')
 @section('eyebrow', 'Event ticket')
 @section('title', 'Your ticket is ready')
 
@@ -14,7 +14,7 @@
 </p>
 
 <p style="margin:0 0 20px;font-size:16px;line-height:28px;color:#334155;">
-    Your event purchase is confirmed and the pass is now linked to your Zangi portal.
+    Your event purchase is confirmed and the pass is now linked to your MGI portal.
 </p>
 
 <div style="margin:0 0 24px;border:1px solid #bfdbfe;border-radius:20px;background-color:#f8fbff;padding:20px;">
@@ -60,13 +60,13 @@
         </tr>
         <tr>
             <td style="padding:8px 0 0;font-size:14px;line-height:22px;color:#64748b;">Total</td>
-            <td align="right" style="padding:8px 0 0;font-size:16px;line-height:24px;font-weight:800;color:#c2410c;">{{ $currencySymbol }}{{ number_format((float) $ticketPurchase->total, 2) }} {{ $ticketPurchase->currency }}</td>
+            <td align="right" style="padding:8px 0 0;font-size:16px;line-height:24px;font-weight:800;color:#1800ad;">{{ $currencySymbol }}{{ number_format((float) $ticketPurchase->total, 2) }} {{ $ticketPurchase->currency }}</td>
         </tr>
     </table>
 </div>
 
-<div style="margin:0 0 24px;border-left:4px solid #0f766e;border-radius:0 18px 18px 0;background-color:#ecfeff;padding:16px 18px;">
-    <p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#0f766e;">
+<div style="margin:0 0 24px;border-left:4px solid #d7263d;border-radius:0 18px 18px 0;background-color:#fde7ea;padding:16px 18px;">
+    <p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#d7263d;">
         What happens next
     </p>
     <p style="margin:0 0 8px;font-size:15px;line-height:26px;color:#155e75;">
@@ -83,7 +83,7 @@
 
 <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 24px;">
     <tr>
-        <td style="border-radius:999px;background-color:#c2410c;">
+        <td style="border-radius:999px;background-color:#1800ad;">
             <a href="{{ $portalUrl }}" style="display:inline-block;padding:14px 22px;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;">
                 Open ticket in portal
             </a>

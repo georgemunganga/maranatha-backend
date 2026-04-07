@@ -53,7 +53,7 @@ function TextArea(props) {
 function StepButton({ index, isActive, isComplete, label, onClick }) {
     return (
         <button className={['flex min-w-[148px] items-center gap-3 rounded-[1.35rem] border px-4 py-3 text-left transition sm:min-w-[170px]', isActive ? 'border-[color:var(--admin-accent)] bg-[color:var(--admin-accent-soft)]' : 'border-[color:var(--admin-border)] bg-white hover:border-[color:var(--admin-accent)]'].join(' ')} onClick={onClick} type="button">
-            <span className={['flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold', isActive || isComplete ? 'bg-[color:var(--admin-ink)] text-white' : 'bg-[color:var(--admin-surface)] text-[color:var(--admin-muted)]'].join(' ')}>
+            <span className={['flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold', isActive || isComplete ? 'bg-[color:var(--admin-accent)] text-white' : 'bg-[color:var(--admin-surface)] text-[color:var(--admin-muted)]'].join(' ')}>
                 {isComplete && !isActive ? <CheckCircle2 className="h-4.5 w-4.5" /> : index}
             </span>
             <span className="text-sm font-semibold text-[color:var(--admin-ink)]">{label}</span>
@@ -65,7 +65,7 @@ function ChoiceCard({ description, icon: Icon, meta, onClick, selected, title })
     return (
         <button className={['w-full rounded-[1.5rem] border px-4 py-4 text-left transition', selected ? 'border-[color:var(--admin-accent)] bg-[color:var(--admin-accent-soft)] shadow-sm' : 'border-[color:var(--admin-border)] bg-white hover:border-[color:var(--admin-accent)] hover:bg-[color:var(--admin-surface)]'].join(' ')} onClick={onClick} type="button">
             <div className="flex items-start gap-3">
-                <span className={['flex h-11 w-11 shrink-0 items-center justify-center rounded-[1rem]', selected ? 'bg-[color:var(--admin-ink)] text-white' : 'bg-[color:var(--admin-surface)] text-[color:var(--admin-accent)]'].join(' ')}>
+                <span className={['flex h-11 w-11 shrink-0 items-center justify-center rounded-[1rem]', selected ? 'bg-[color:var(--admin-accent)] text-white' : 'bg-[color:var(--admin-surface)] text-[color:var(--admin-accent)]'].join(' ')}>
                     <Icon className="h-5 w-5" />
                 </span>
                 <span className="block min-w-0">
@@ -114,7 +114,7 @@ function ResultCard({ deliveryError, feedback, isSendingDelivery, onSendDelivery
             ) : null}
             {sale.tickets.length > 0 ? <div className="mt-4 flex flex-wrap gap-2">{sale.tickets.map((ticket) => <span className="rounded-full border border-[color:var(--admin-border)] bg-white px-3 py-2 text-sm font-medium text-[color:var(--admin-ink)]" key={ticket.id}>{ticket.code}</span>)}</div> : null}
             <div className="mt-5 flex flex-wrap gap-2">
-                <Link className="inline-flex items-center justify-center rounded-2xl bg-[color:var(--admin-ink)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-black" to="/admin/orders">View order</Link>
+                <Link className="inline-flex items-center justify-center rounded-2xl bg-[color:var(--admin-accent)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[color:var(--admin-accent-strong)]" to="/admin/orders">View order</Link>
                 {sale.tickets.length > 0 ? <Link className="inline-flex items-center justify-center rounded-2xl border border-[color:var(--admin-border)] bg-white px-4 py-3 text-sm font-semibold text-[color:var(--admin-ink)] transition hover:border-[color:var(--admin-accent)] hover:text-[color:var(--admin-accent)]" to="/admin/tickets">View tickets</Link> : null}
                 <button
                     className={[
@@ -657,7 +657,7 @@ export function AdminManualSalesPage() {
                                         </div>
                                     </div>
 
-                                    <button className="inline-flex w-full items-center justify-center rounded-2xl bg-[color:var(--admin-ink)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-black disabled:cursor-not-allowed disabled:opacity-70" disabled={isSubmitting} type="submit">
+                                    <button className="inline-flex w-full items-center justify-center rounded-2xl bg-[color:var(--admin-accent)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[color:var(--admin-accent-strong)] disabled:cursor-not-allowed disabled:opacity-70" disabled={isSubmitting} type="submit">
                                         {isSubmitting ? 'Creating manual sale...' : 'Create manual sale'}
                                     </button>
                                 </div>
@@ -670,7 +670,7 @@ export function AdminManualSalesPage() {
                                 </button>
 
                                 {step < 5 ? (
-                                    <button className={['inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold text-white transition', canAdvance ? 'bg-[color:var(--admin-ink)] hover:bg-black' : 'cursor-not-allowed bg-stone-300'].join(' ')} disabled={!canAdvance} onClick={() => goToStep(step + 1)} type="button">
+                                    <button className={['inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-sm font-semibold text-white transition', canAdvance ? 'bg-[color:var(--admin-accent)] hover:bg-[color:var(--admin-accent-strong)]' : 'cursor-not-allowed bg-stone-300'].join(' ')} disabled={!canAdvance} onClick={() => goToStep(step + 1)} type="button">
                                         <span>Continue</span>
                                         <ArrowRight className="h-4.5 w-4.5" />
                                     </button>

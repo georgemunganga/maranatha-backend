@@ -1,4 +1,4 @@
-@extends('emails.layouts.zangi-brand')
+@extends('emails.layouts.mgi-brand')
 
 @section('preheader', 'A new website contact message has arrived.')
 @section('eyebrow', 'Admin alert')
@@ -6,7 +6,7 @@
 
 @section('content')
 <p style="margin:0 0 20px;font-size:16px;line-height:28px;color:#334155;">
-    A new message was submitted through the Zangi contact form.
+    A new message was submitted through the MGI contact form.
 </p>
 
 <div style="margin:0 0 24px;border:1px solid #e2e8f0;border-radius:20px;background-color:#f8fafc;padding:20px;">
@@ -36,7 +36,7 @@
 
 <table role="presentation" cellspacing="0" cellpadding="0" border="0">
     <tr>
-        <td style="border-radius:999px;background-color:#c2410c;">
+        <td style="border-radius:999px;background-color:#1800ad;">
             <a href="mailto:{{ $contactMessage->email }}" style="display:inline-block;padding:14px 22px;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;">
                 Reply to {{ $contactMessage->name }}
             </a>

@@ -398,7 +398,7 @@ export function AdminPaymentsPage() {
                                 />
                                 <div className="mt-3 flex justify-end">
                                     <button
-                                        className="inline-flex items-center justify-center rounded-2xl bg-[color:var(--admin-ink)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-black disabled:cursor-not-allowed disabled:opacity-70"
+                                        className="inline-flex items-center justify-center rounded-2xl bg-[color:var(--admin-accent)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[color:var(--admin-accent-strong)] disabled:cursor-not-allowed disabled:opacity-70"
                                         disabled={isSubmitting || !noteDraft.trim()}
                                         onClick={handleAttachNote}
                                         type="button"

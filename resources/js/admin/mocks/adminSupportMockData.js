@@ -3,7 +3,7 @@ export const initialContactMessages = [
         id: 'contact_3001',
         subject: 'Please resend my launch ticket',
         customerName: 'Temwani Daka',
-        email: 'temwani@zangi.africa',
+        email: 'temwani@mgi.org',
         phone: '+260971111001',
         status: 'unread',
         receivedAt: '2026-03-19T08:30:00',

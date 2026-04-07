@@ -23,7 +23,7 @@ class PortalOtpMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your Zangi portal verification code',
+            subject: 'Your MGI portal verification code',
         );
     }
 

@@ -13,6 +13,8 @@ class Order extends Model
     protected $fillable = [
         'reference',
         'portal_user_id',
+        'product_id',
+        'product_variant_id',
         'buyer_type',
         'email',
         'phone',
@@ -49,5 +51,15 @@ class Order extends Model
     public function portalUser(): BelongsTo
     {
         return $this->belongsTo(PortalUser::class);
+    }
+
+    public function product(): BelongsTo
+    {
+        return $this->belongsTo(CatalogProduct::class, 'product_id');
+    }
+
+    public function productVariant(): BelongsTo
+    {
+        return $this->belongsTo(CatalogProductVariant::class, 'product_variant_id');
     }
 }

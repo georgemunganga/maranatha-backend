@@ -1,4 +1,4 @@
-@extends('emails.layouts.zangi-brand')
+@extends('emails.layouts.mgi-brand')
 
 @section('preheader', 'We replied to your recent message.')
 @section('eyebrow', 'Support Reply')
@@ -10,12 +10,12 @@
 </p>
 
 <p style="margin:0 0 20px;font-size:16px;line-height:28px;color:#334155;">
-    Our team has sent a reply to your recent message to Zangi.
+    Our team has sent a reply to your recent message to MGI.
 </p>
 
-<div style="margin:0 0 24px;border-left:4px solid #0f766e;border-radius:0 18px 18px 0;background-color:#ecfeff;padding:18px 20px;">
+<div style="margin:0 0 24px;border-left:4px solid #d7263d;border-radius:0 18px 18px 0;background-color:#fde7ea;padding:18px 20px;">
     <p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#115e59;">
-        Zangi reply
+        MGI reply
     </p>
     <p style="margin:0;font-size:15px;line-height:27px;color:#134e4a;white-space:pre-line;">{{ $reply->body }}</p>
 </div>

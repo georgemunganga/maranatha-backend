@@ -46,12 +46,12 @@ export function AdminLoginPage() {
     };
 
     return (
-        <div className="min-h-screen overflow-x-hidden bg-[radial-gradient(circle_at_top,_rgba(138,75,47,0.16),_transparent_30%),linear-gradient(180deg,_#f6f1e8_0%,_#ece6dd_100%)] px-4 py-8 sm:py-10">
+        <div className="min-h-screen overflow-x-hidden bg-[radial-gradient(circle_at_top,_rgba(24,0,173,0.2),_transparent_32%),radial-gradient(circle_at_bottom_right,_rgba(215,38,61,0.14),_transparent_28%),linear-gradient(180deg,_#f7f8ff_0%,_#ecefff_100%)] px-4 py-8 sm:py-10">
             <div className="mx-auto flex min-h-[calc(100vh-5rem)] min-w-0 max-w-md items-center">
                 <section className="min-w-0 w-full rounded-[2rem] border border-[color:var(--admin-border)] bg-[color:var(--admin-surface-strong)] p-6 shadow-[0_28px_70px_rgba(23,33,38,0.10)] md:p-8">
                     <div className="mb-6">
                         <p className="text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-[color:var(--admin-accent)]">
-                            Zangi Admin
+                            MGI Admin
                         </p>
                         <h1 className="mt-3 text-3xl font-semibold text-[color:var(--admin-ink)]">Sign in</h1>
                         <p className="mt-2 text-sm leading-6 text-[color:var(--admin-muted)]">
@@ -83,7 +83,7 @@ export function AdminLoginPage() {
                             value={credentials.password}
                         />
                         <button
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[color:var(--admin-ink)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-black disabled:cursor-not-allowed disabled:opacity-70"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[color:var(--admin-accent)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[color:var(--admin-accent-strong)] disabled:cursor-not-allowed disabled:opacity-70"
                             disabled={isAuthenticating}
                             type="submit"
                         >

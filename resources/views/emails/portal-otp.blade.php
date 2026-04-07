@@ -1,6 +1,6 @@
-@extends('emails.layouts.zangi-brand')
+@extends('emails.layouts.mgi-brand')
 
-@section('preheader', 'Your Zangi portal verification code is ready.')
+@section('preheader', 'Your MGI portal verification code is ready.')
 @section('eyebrow', 'Portal access')
 @section('title', 'Verify your portal access')
 
@@ -14,14 +14,14 @@
 </p>
 
 <p style="margin:0 0 20px;font-size:16px;line-height:28px;color:#334155;">
-    Use this one-time code to open your Zangi portal. It expires in 10 minutes and works with the same email you used to buy books or tickets.
+    Use this one-time code to open your MGI portal. It expires in 10 minutes and works with the same email you used to buy books or tickets.
 </p>
 
 <div style="margin:0 0 24px;border-radius:20px;background:linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);padding:20px 18px;text-align:center;">
     <p style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#9a3412;">
         Verification code
     </p>
-    <p style="margin:0;font-size:34px;line-height:40px;font-weight:800;letter-spacing:0.18em;color:#c2410c;">
+    <p style="margin:0;font-size:34px;line-height:40px;font-weight:800;letter-spacing:0.18em;color:#1800ad;">
         {{ $code }}
     </p>
 </div>
@@ -57,7 +57,7 @@
 
 <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 24px;">
     <tr>
-        <td style="border-radius:999px;background-color:#c2410c;">
+        <td style="border-radius:999px;background-color:#1800ad;">
             <a href="{{ $portalUrl }}" style="display:inline-block;padding:14px 22px;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;">
                 Open portal
             </a>

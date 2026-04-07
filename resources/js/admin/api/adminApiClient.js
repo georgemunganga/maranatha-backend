@@ -162,6 +162,18 @@ export async function changeAdminPassword(accessToken, payload) {
     return data;
 }
 
+export async function fetchAdminBusinessSettings(accessToken) {
+    const { data } = await adminApi.get('/settings/business', authConfig(accessToken));
+
+    return data;
+}
+
+export async function updateAdminBusinessSettings(accessToken, payload) {
+    const { data } = await adminApi.put('/settings/business', payload, authConfig(accessToken));
+
+    return data;
+}
+
 export async function fetchAdminOverview(accessToken) {
     const { data } = await adminApi.get('/overview', authConfig(accessToken));
 
@@ -170,6 +182,162 @@ export async function fetchAdminOverview(accessToken) {
 
 export async function fetchAdminEvents(accessToken) {
     const { data } = await adminApi.get('/events', authConfig(accessToken));
+
+    return data;
+}
+
+export async function fetchAdminCatalogProductOptions(accessToken) {
+    const { data } = await adminApi.get('/catalog/products/options', authConfig(accessToken));
+
+    return data;
+}
+
+export async function fetchAdminCatalogProducts(accessToken, query = {}) {
+    const { data } = await adminApi.get('/catalog/products', authQueryConfig(accessToken, query));
+
+    return data;
+}
+
+export async function fetchAdminCatalogProduct(accessToken, productId) {
+    const { data } = await adminApi.get(`/catalog/products/${productId}`, authConfig(accessToken));
+
+    return data;
+}
+
+export async function createAdminCatalogProduct(accessToken, payload) {
+    const { data } = await adminApi.post('/catalog/products', payload, authConfig(accessToken));
+
+    return data;
+}
+
+export async function updateAdminCatalogProduct(accessToken, productId, payload) {
+    const { data } = await adminApi.put(`/catalog/products/${productId}`, payload, authConfig(accessToken));
+
+    return data;
+}
+
+export async function archiveAdminCatalogProduct(accessToken, productId) {
+    const { data } = await adminApi.post(`/catalog/products/${productId}/archive`, {}, authConfig(accessToken));
+
+    return data;
+}
+
+export async function restoreAdminCatalogProduct(accessToken, productId) {
+    const { data } = await adminApi.post(`/catalog/products/${productId}/restore`, {}, authConfig(accessToken));
+
+    return data;
+}
+
+export async function createAdminCatalogVariant(accessToken, productId, payload) {
+    const { data } = await adminApi.post(`/catalog/products/${productId}/variants`, payload, authConfig(accessToken));
+
+    return data;
+}
+
+export async function updateAdminCatalogVariant(accessToken, productId, variantId, payload) {
+    const { data } = await adminApi.put(`/catalog/products/${productId}/variants/${variantId}`, payload, authConfig(accessToken));
+
+    return data;
+}
+
+export async function archiveAdminCatalogVariant(accessToken, productId, variantId) {
+    const { data } = await adminApi.post(`/catalog/products/${productId}/variants/${variantId}/archive`, {}, authConfig(accessToken));
+
+    return data;
+}
+
+export async function restoreAdminCatalogVariant(accessToken, productId, variantId) {
+    const { data } = await adminApi.post(`/catalog/products/${productId}/variants/${variantId}/restore`, {}, authConfig(accessToken));
+
+    return data;
+}
+
+export async function fetchAdminCatalogEventOptions(accessToken) {
+    const { data } = await adminApi.get('/catalog/events/options', authConfig(accessToken));
+
+    return data;
+}
+
+export async function fetchAdminCatalogEvents(accessToken, query = {}) {
+    const { data } = await adminApi.get('/catalog/events', authQueryConfig(accessToken, query));
+
+    return data;
+}
+
+export async function fetchAdminCatalogEvent(accessToken, eventId) {
+    const { data } = await adminApi.get(`/catalog/events/${eventId}`, authConfig(accessToken));
+
+    return data;
+}
+
+export async function createAdminCatalogEvent(accessToken, payload) {
+    const { data } = await adminApi.post('/catalog/events', payload, authConfig(accessToken));
+
+    return data;
+}
+
+export async function updateAdminCatalogEvent(accessToken, eventId, payload) {
+    const { data } = await adminApi.put(`/catalog/events/${eventId}`, payload, authConfig(accessToken));
+
+    return data;
+}
+
+export async function archiveAdminCatalogEvent(accessToken, eventId) {
+    const { data } = await adminApi.post(`/catalog/events/${eventId}/archive`, {}, authConfig(accessToken));
+
+    return data;
+}
+
+export async function restoreAdminCatalogEvent(accessToken, eventId) {
+    const { data } = await adminApi.post(`/catalog/events/${eventId}/restore`, {}, authConfig(accessToken));
+
+    return data;
+}
+
+export async function createAdminCatalogTicketType(accessToken, eventId, payload) {
+    const { data } = await adminApi.post(`/catalog/events/${eventId}/ticket-types`, payload, authConfig(accessToken));
+
+    return data;
+}
+
+export async function updateAdminCatalogTicketType(accessToken, eventId, ticketTypeId, payload) {
+    const { data } = await adminApi.put(`/catalog/events/${eventId}/ticket-types/${ticketTypeId}`, payload, authConfig(accessToken));
+
+    return data;
+}
+
+export async function archiveAdminCatalogTicketType(accessToken, eventId, ticketTypeId) {
+    const { data } = await adminApi.post(`/catalog/events/${eventId}/ticket-types/${ticketTypeId}/archive`, {}, authConfig(accessToken));
+
+    return data;
+}
+
+export async function restoreAdminCatalogTicketType(accessToken, eventId, ticketTypeId) {
+    const { data } = await adminApi.post(`/catalog/events/${eventId}/ticket-types/${ticketTypeId}/restore`, {}, authConfig(accessToken));
+
+    return data;
+}
+
+export async function createAdminCatalogPricingRound(accessToken, eventId, payload) {
+    const { data } = await adminApi.post(`/catalog/events/${eventId}/pricing-rounds`, payload, authConfig(accessToken));
+
+    return data;
+}
+
+export async function updateAdminCatalogPricingRound(accessToken, eventId, roundId, payload) {
+    const { data } = await adminApi.put(`/catalog/events/${eventId}/pricing-rounds/${roundId}`, payload, authConfig(accessToken));
+
+    return data;
+}
+
+export async function archiveAdminCatalogPricingRound(accessToken, eventId, roundId) {
+    const { data } = await adminApi.post(`/catalog/events/${eventId}/pricing-rounds/${roundId}/archive`, {}, authConfig(accessToken));
+
+    return data;
+}
+
+export async function restoreAdminCatalogPricingRound(accessToken, eventId, roundId) {
+    const { data } = await adminApi.post(`/catalog/events/${eventId}/pricing-rounds/${roundId}/restore`, {}, authConfig(accessToken));
 
     return data;
 }

@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Models\PortalUser;
 use App\Models\PaymentIntent;
 use App\Models\TicketPurchase;
+use App\Services\AppSettingsService;
 use App\Services\CatalogService;
 use App\Services\CurrencyService;
 use Illuminate\Support\Str;
@@ -13,9 +14,8 @@ use Illuminate\Support\Facades\DB;
 
 class AdminManualSalesService
 {
-    public const WALK_IN_EMAIL_DOMAIN = 'walkin.zangi.local';
-
     public function __construct(
+        private readonly AppSettingsService $appSettingsService,
         private readonly CatalogService $catalogService,
         private readonly CurrencyService $currencyService,
     ) {
@@ -47,6 +47,8 @@ class AdminManualSalesService
         $order = Order::query()->create([
             'reference' => $this->makeReference('ZG'),
             'portal_user_id' => $customer['portalUserId'],
+            'product_id' => $book['id'] ?? null,
+            'product_variant_id' => $format['id'] ?? null,
             'buyer_type' => $customer['buyerType'],
             'email' => $customer['email'],
             'phone' => $customer['phone'],
@@ -120,6 +122,9 @@ class AdminManualSalesService
         $ticketPurchase = TicketPurchase::query()->create([
             'reference' => $reference,
             'portal_user_id' => $customer['portalUserId'],
+            'event_id' => $event['id'] ?? null,
+            'event_ticket_type_id' => $ticketType['catalog_ticket_type_id'] ?? null,
+            'event_ticket_round_id' => $ticketType['pricing_round_id'] ?? null,
             'buyer_type' => $customer['buyerType'],
             'email' => $customer['email'],
             'phone' => $customer['phone'],
@@ -351,7 +356,7 @@ class AdminManualSalesService
         $seed = $phone !== '' ? preg_replace('/[^0-9]/', '', $phone) : Str::slug($buyerName, '-');
         $seed = $seed !== '' ? $seed : Str::lower(Str::random(10));
 
-        return "walkin-{$seed}@".self::WALK_IN_EMAIL_DOMAIN;
+        return "walkin-{$seed}@".$this->appSettingsService->walkInEmailDomain();
     }
 
     private function normalizeEmail(string $value): string

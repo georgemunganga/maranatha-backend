@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'default_event_slug' => 'mgi-community-launch-lusaka',
+
     'currency' => [
         'site' => 'ZMW',
         'international' => 'USD',
@@ -10,9 +12,9 @@ return [
     'buyer_types' => ['individual', 'corporate', 'wholesale'],
 
     'books' => [
-        'zangi-flag-of-kindness' => [
-            'slug' => 'zangi-flag-of-kindness',
-            'title' => 'Zangi: The Flag of Kindness',
+        'mgi-community-resource-guide' => [
+            'slug' => 'mgi-community-resource-guide',
+            'title' => 'MGI Community Resource Guide',
             'allowed_buyer_types' => ['individual', 'corporate', 'wholesale'],
             'formats' => [
                 'digital' => [
@@ -29,9 +31,9 @@ return [
                 ],
             ],
         ],
-        'zangi-adventure-activity-book' => [
-            'slug' => 'zangi-adventure-activity-book',
-            'title' => 'Zangi Adventure Activity Book',
+        'mgi-youth-activity-book' => [
+            'slug' => 'mgi-youth-activity-book',
+            'title' => 'MGI Youth Activity Book',
             'allowed_buyer_types' => ['individual', 'corporate', 'wholesale'],
             'formats' => [
                 'digital' => [
@@ -51,10 +53,10 @@ return [
     ],
 
     'events' => [
-        'zangi-book-launch-mulungushi-lusaka' => [
-            'slug' => 'zangi-book-launch-mulungushi-lusaka',
-            'aliases' => ['zangi-book-launch-NIPA-lusaka'],
-            'title' => "Zangi's Flag Book Launch",
+        'mgi-community-launch-lusaka' => [
+            'slug' => 'mgi-community-launch-lusaka',
+            'aliases' => ['mgi-community-launch-lusaka-legacy'],
+            'title' => "MGI Community Launch",
             'status' => 'upcoming',
             'start_date' => '2026-05-17',
             'starts_at' => '2026-05-17T14:00:00+02:00',

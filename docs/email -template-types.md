@@ -1,4 +1,4 @@
-# Zangi Email Template Types
+# MGI Email Template Types
 
 ## Scope
 - This backend only needs transactional emails that match the current product.
@@ -49,7 +49,7 @@
 - Trigger:
   - contact form submission stored successfully
 - Purpose:
-  - notify the Zangi admin inbox about the new message
+  - notify the MGI admin inbox about the new message
   - keep the sender details and message in email for quick reply
 
 ## Deferred Templates
@@ -81,7 +81,7 @@ These are valid later, but they do not match the current backend workflow yet.
 - Separate 2FA email
 - API key / token emails
 
-These do not belong in the current Zangi backend because:
+These do not belong in the current MGI backend because:
 - the portal uses email OTP, not passwords
 - there is no wishlist, loyalty, or recommendation system
 - there is no marketing-email system in this backend
@@ -89,7 +89,7 @@ These do not belong in the current Zangi backend because:
 
 ## Design Rules
 - Use one shared branded HTML layout for all transactional emails.
-- Keep email design consistent with the Zangi site:
+- Keep email design consistent with the MGI site:
   - warm off-white background
   - orange primary accents
   - deep slate body text

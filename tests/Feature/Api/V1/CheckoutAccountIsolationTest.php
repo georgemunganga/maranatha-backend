@@ -29,7 +29,7 @@ class CheckoutAccountIsolationTest extends TestCase
         ]);
 
         Config::set('services.lenco.public_key', 'test-public-key');
-        Config::set('services.lenco.redirect_base_url', 'https://app.zangisworld.test');
+        Config::set('services.lenco.redirect_base_url', 'https://admin.maranathagi.test');
 
         $this->postJson('/api/v1/payments/lenco/intent', [
             'purchaseType' => 'book-order',
@@ -38,10 +38,10 @@ class CheckoutAccountIsolationTest extends TestCase
             'phone' => '+260999999999',
             'channel' => 'card',
             'currency' => 'USD',
-            'returnPath' => '/checkout/zangi-flag-of-kindness?format=hardcopy',
+            'returnPath' => '/checkout/mgi-community-resource-guide?format=hardcopy',
             'customerName' => 'Spoofed Buyer',
             'metadata' => [
-                'productSlug' => 'zangi-flag-of-kindness',
+                'productSlug' => 'mgi-community-resource-guide',
                 'formatType' => 'hardcopy',
                 'quantity' => 1,
                 'organizationName' => 'Overwritten Org',
@@ -87,7 +87,7 @@ class CheckoutAccountIsolationTest extends TestCase
         ]);
 
         $this->postJson('/api/v1/checkout/book-orders/cod', [
-            'productSlug' => 'zangi-flag-of-kindness',
+            'productSlug' => 'mgi-community-resource-guide',
             'formatType' => 'hardcopy',
             'quantity' => 2,
             'buyerType' => 'corporate',

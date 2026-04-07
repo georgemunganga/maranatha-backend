@@ -32,7 +32,7 @@ class AdminManualSalesTest extends TestCase
         $response = $this->withToken($token)->postJson('/api/v1/admin/manual-sales', [
             'customerMode' => 'walk_in',
             'saleType' => 'ticket',
-            'eventSlug' => 'zangi-book-launch-mulungushi-lusaka',
+            'eventSlug' => 'mgi-community-launch-lusaka',
             'ticketType' => 'VIP',
             'buyerName' => 'Counter VIP Buyer',
             'email' => '',
@@ -75,7 +75,7 @@ class AdminManualSalesTest extends TestCase
         $response = $this->withToken($token)->postJson('/api/v1/admin/manual-sales', [
             'customerMode' => 'walk_in',
             'saleType' => 'book',
-            'bookSlug' => 'zangi-flag-of-kindness',
+            'bookSlug' => 'mgi-community-resource-guide',
             'bookFormat' => 'Hardcopy',
             'buyerName' => 'Book Counter Buyer',
             'email' => 'books@example.com',
@@ -120,7 +120,7 @@ class AdminManualSalesTest extends TestCase
         $this->withToken($token)->postJson('/api/v1/admin/manual-sales', [
             'customerMode' => 'walk_in',
             'saleType' => 'ticket',
-            'eventSlug' => 'zangi-book-launch-mulungushi-lusaka',
+            'eventSlug' => 'mgi-community-launch-lusaka',
             'ticketType' => 'VIP',
             'buyerName' => 'Counter VIP Buyer',
             'email' => '',

@@ -1,4 +1,4 @@
-@extends('emails.layouts.zangi-brand')
+@extends('emails.layouts.mgi-brand')
 
 @section('preheader', 'Your ticket PDF is attached to this email.')
 @section('eyebrow', 'Ticket Delivery')
@@ -10,7 +10,7 @@
 </p>
 
 <p style="margin:0 0 20px;font-size:16px;line-height:28px;color:#334155;">
-    Your Zangi ticket has been sent to this email address. The PDF pass is attached for quick download and presentation.
+    Your MGI ticket has been sent to this email address. The PDF pass is attached for quick download and presentation.
 </p>
 
 <div style="margin:0 0 24px;border:1px solid #bfdbfe;border-radius:20px;background-color:#f8fbff;padding:20px;">
@@ -57,8 +57,8 @@
     </table>
 </div>
 
-<div style="margin:0 0 24px;border-left:4px solid #0f766e;border-radius:0 18px 18px 0;background-color:#ecfeff;padding:16px 18px;">
-    <p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#0f766e;">
+<div style="margin:0 0 24px;border-left:4px solid #d7263d;border-radius:0 18px 18px 0;background-color:#fde7ea;padding:16px 18px;">
+    <p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#d7263d;">
         Attached pass
     </p>
     <p style="margin:0;font-size:15px;line-height:26px;color:#155e75;">

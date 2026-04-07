@@ -10,10 +10,10 @@ class AdminUserSeeder extends Seeder
     public function run(): void
     {
         AdminUser::query()->updateOrCreate(
-            ['email' => 'admin@zangisworld.com'],
+            ['email' => 'admin@maranathagi.org'],
             [
-                'name' => 'Zangi Admin',
-                'password' => 'Zangi@12121212',
+                'name' => 'MGI Admin',
+                'password' => 'Mgi@121226',
                 'role' => 'admin',
             ],
         );

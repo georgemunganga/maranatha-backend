@@ -1,4 +1,4 @@
-@extends('emails.layouts.zangi-brand')
+@extends('emails.layouts.mgi-brand')
 
 @php
     $portalUrl = rtrim((string) env('FRONTEND_URL', config('app.url')), '/') . '/portal/login?email=' . urlencode($portalUser->email) . '&order=' . $order->id;
@@ -11,7 +11,7 @@
             : 'Your hardcopy order is confirmed and will continue through the fulfillment timeline in the portal.');
 @endphp
 
-@section('preheader', 'Your Zangi order has been captured successfully.')
+@section('preheader', 'Your MGI order has been captured successfully.')
 @section('eyebrow', 'Book order')
 @section('title', $isCod ? 'Your order has been received' : 'Your order is confirmed')
 
@@ -21,7 +21,7 @@
 </p>
 
 <p style="margin:0 0 20px;font-size:16px;line-height:28px;color:#334155;">
-    {{ $isCod ? 'Your hardcopy order is now in the system and marked for payment on delivery.' : 'Your payment has been confirmed and your order is now linked to your Zangi portal.' }}
+    {{ $isCod ? 'Your hardcopy order is now in the system and marked for payment on delivery.' : 'Your payment has been confirmed and your order is now linked to your MGI portal.' }}
 </p>
 
 <div style="margin:0 0 24px;border:1px solid #fed7aa;border-radius:20px;background-color:#fffaf5;padding:20px;">
@@ -55,7 +55,7 @@
         </tr>
         <tr>
             <td style="padding:8px 0 0;font-size:14px;line-height:22px;color:#64748b;">Total</td>
-            <td align="right" style="padding:8px 0 0;font-size:16px;line-height:24px;font-weight:800;color:#c2410c;">{{ $currencySymbol }}{{ number_format((float) $order->total, 2) }} {{ $order->currency }}</td>
+            <td align="right" style="padding:8px 0 0;font-size:16px;line-height:24px;font-weight:800;color:#1800ad;">{{ $currencySymbol }}{{ number_format((float) $order->total, 2) }} {{ $order->currency }}</td>
         </tr>
     </table>
 </div>
@@ -75,7 +75,7 @@
 
 <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 24px;">
     <tr>
-        <td style="border-radius:999px;background-color:#c2410c;">
+        <td style="border-radius:999px;background-color:#1800ad;">
             <a href="{{ $portalUrl }}" style="display:inline-block;padding:14px 22px;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;">
                 Open order in portal
             </a>

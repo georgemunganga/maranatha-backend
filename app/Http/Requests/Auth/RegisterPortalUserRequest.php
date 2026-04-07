@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Services\AppSettingsService;
 use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -14,8 +15,10 @@ class RegisterPortalUserRequest extends FormRequest
 
     public function rules(): array
     {
+        $buyerTypes = app(AppSettingsService::class)->buyerTypes();
+
         return [
-            'role' => ['required', Rule::in(config('zangi_catalog.buyer_types', []))],
+            'role' => ['required', Rule::in($buyerTypes)],
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email:rfc,dns', 'unique:portal_users,email'],
             'phone' => ['required', 'string', 'max:32'],

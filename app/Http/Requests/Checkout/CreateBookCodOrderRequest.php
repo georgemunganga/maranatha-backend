@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Checkout;
 
+use App\Services\AppSettingsService;
 use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -14,11 +15,13 @@ class CreateBookCodOrderRequest extends FormRequest
 
     public function rules(): array
     {
+        $buyerTypes = app(AppSettingsService::class)->buyerTypes();
+
         return [
             'productSlug' => ['required', 'string'],
             'formatType' => ['nullable', Rule::in(['hardcopy'])],
             'quantity' => ['required', 'integer', 'min:1'],
-            'buyerType' => ['required', Rule::in(config('zangi_catalog.buyer_types', []))],
+            'buyerType' => ['required', Rule::in($buyerTypes)],
             'email' => ['required', 'email:rfc,dns'],
             'phone' => ['required', 'string', 'max:32'],
             'organizationName' => [

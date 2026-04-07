@@ -4,14 +4,19 @@ namespace App\Services;
 
 class CurrencyService
 {
+    public function __construct(
+        private readonly AppSettingsService $appSettingsService,
+    ) {
+    }
+
     public function siteCurrency(): string
     {
-        return strtoupper((string) config('zangi_catalog.currency.site', 'ZMW'));
+        return $this->appSettingsService->siteCurrency();
     }
 
     public function usdToZmwRate(): float
     {
-        return (float) config('zangi_catalog.currency.usd_to_zmw', 28);
+        return $this->appSettingsService->usdToSiteRate();
     }
 
     public function convertUsdToCurrency(float $amountUsd, string $currency): float

@@ -32,7 +32,7 @@ class AdminPaymentActionsTest extends TestCase
         $pending = $this->withToken($token)->postJson('/api/v1/admin/manual-sales', [
             'customerMode' => 'walk_in',
             'saleType' => 'ticket',
-            'eventSlug' => 'zangi-book-launch-mulungushi-lusaka',
+            'eventSlug' => 'mgi-community-launch-lusaka',
             'ticketType' => 'VIP',
             'buyerName' => 'Payment Reconcile Buyer',
             'email' => 'reconcile@example.com',
@@ -52,7 +52,7 @@ class AdminPaymentActionsTest extends TestCase
         $paid = $this->withToken($token)->postJson('/api/v1/admin/manual-sales', [
             'customerMode' => 'walk_in',
             'saleType' => 'book',
-            'bookSlug' => 'zangi-flag-of-kindness',
+            'bookSlug' => 'mgi-community-resource-guide',
             'bookFormat' => 'Digital',
             'buyerName' => 'Payment Refund Buyer',
             'email' => 'payment-refund@example.com',
@@ -77,7 +77,7 @@ class AdminPaymentActionsTest extends TestCase
         $created = $this->withToken($token)->postJson('/api/v1/admin/manual-sales', [
             'customerMode' => 'walk_in',
             'saleType' => 'book',
-            'bookSlug' => 'zangi-flag-of-kindness',
+            'bookSlug' => 'mgi-community-resource-guide',
             'bookFormat' => 'Hardcopy',
             'buyerName' => 'Payment Failure Buyer',
             'email' => 'payment-failed@example.com',

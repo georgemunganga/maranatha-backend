@@ -26,5 +26,13 @@ class DatabaseSeeder extends Seeder
         if (Schema::hasTable('admin_users')) {
             $this->call(AdminUserSeeder::class);
         }
+
+        if (Schema::hasTable('app_settings')) {
+            $this->call(AppSettingsSeeder::class);
+        }
+
+        if (Schema::hasTable('catalog_products') && Schema::hasTable('catalog_events')) {
+            $this->call(CatalogSeeder::class);
+        }
     }
 }

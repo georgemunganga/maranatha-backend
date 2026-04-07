@@ -24,7 +24,7 @@ class ContactMessageReplyMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Reply from Zangi support',
+            subject: 'Reply from MGI support',
         );
     }
 

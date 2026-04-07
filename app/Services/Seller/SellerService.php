@@ -5,17 +5,19 @@ namespace App\Services\Seller;
 use App\Models\PaymentIntent;
 use App\Models\Seller;
 use App\Models\TicketPurchase;
+use App\Services\AppSettingsService;
 use App\Services\CatalogService;
+use App\Services\CurrencyService;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
 class SellerService
 {
-    private const EVENT_URL_PREFIX = 'https://www.zangisworld.com/events';
-
     public function __construct(
+        private readonly AppSettingsService $appSettingsService,
         private readonly CatalogService $catalogService,
+        private readonly CurrencyService $currencyService,
     ) {
     }
 
@@ -35,7 +37,7 @@ class SellerService
             fn (array $sale): bool => $this->normalizePaymentStatus((string) $sale['payment_status']) !== 'paid'
         );
 
-        $eventConfig = $this->catalogService->findEvent('zangi-book-launch-mulungushi-lusaka');
+        $eventConfig = $this->catalogService->findEvent($this->defaultEventSlug());
         $currentRound = $this->getCurrentRound($eventConfig);
 
         return [
@@ -43,7 +45,7 @@ class SellerService
             'today' => [
                 'salesCount' => $todaySales->count(),
                 'salesTotal' => $todaySales->sum('total'),
-                'currency' => 'ZMW',
+                'currency' => $this->currencyService->siteCurrency(),
             ],
             'pendingSync' => [
                 'count' => $pendingSales->count(),
@@ -133,7 +135,7 @@ class SellerService
 
     public function createSale(Seller $seller, array $data): array
     {
-        $eventSlug = $data['eventId'] ?? 'zangi-book-launch-mulungushi-lusaka';
+        $eventSlug = $data['eventId'] ?? $this->defaultEventSlug();
         $ticketTypeId = $data['ticketTypeId'];
         $quantity = (int) ($data['quantity'] ?? 1);
 
@@ -153,6 +155,9 @@ class SellerService
         $ticketPurchase = TicketPurchase::query()->create([
             'reference' => $this->generateReference(),
             'seller_id' => $seller->id,
+            'event_id' => $eventConfig['id'] ?? null,
+            'event_ticket_type_id' => $ticketTypeConfig['catalog_ticket_type_id'] ?? null,
+            'event_ticket_round_id' => $ticketTypeConfig['pricing_round_id'] ?? null,
             'seller_code' => $seller->code,
             'buyer_type' => 'individual',
             'email' => $data['buyerEmail'] ?? '',
@@ -170,7 +175,7 @@ class SellerService
             'ticket_holder_name' => $data['buyerName'] ?? null,
             'buyer_name' => $data['buyerName'] ?? '',
             'quantity' => $quantity,
-            'currency' => 'ZMW',
+            'currency' => $this->currencyService->siteCurrency(),
             'unit_price' => $unitPrice,
             'total' => $total,
             'status' => 'Ticket Ready',
@@ -259,7 +264,7 @@ class SellerService
 
     public function getTicketTypes(?string $eventId = null): array
     {
-        $eventSlug = $eventId ?? 'zangi-book-launch-mulungushi-lusaka';
+        $eventSlug = $eventId ?? $this->defaultEventSlug();
         $eventConfig = $this->catalogService->findEvent($eventSlug);
 
         if (! $eventConfig) {
@@ -283,7 +288,7 @@ class SellerService
                     ? "{$currentRound['public_label']} - K{$price}"
                     : $typeConfig['label'],
                 'price' => $price,
-                'currency' => 'ZMW',
+                'currency' => $this->currencyService->siteCurrency(),
                 'available' => true,
                 'maxQuantity' => 50,
             ];
@@ -304,7 +309,7 @@ class SellerService
 
     public function getCurrentRoundInfo(?string $eventId = null): array
     {
-        $eventConfig = $this->catalogService->findEvent($eventId ?: 'zangi-book-launch-mulungushi-lusaka');
+        $eventConfig = $this->catalogService->findEvent($eventId ?: $this->defaultEventSlug());
         $round = $this->getCurrentRound($eventConfig);
 
         return [
@@ -329,7 +334,7 @@ class SellerService
             'id' => 'evt_001',
             'name' => $eventConfig['title'],
             'slug' => $eventConfig['slug'],
-            'description' => "A live family book launch for Zangi's Flag Book Launch in Lusaka.",
+            'description' => 'A live event experience managed through the MGI platform.',
             'startDate' => $eventConfig['start_date'],
             'startTime' => '14:00:00',
             'endTime' => '16:30:00',
@@ -345,7 +350,7 @@ class SellerService
             'image' => '/images/event-banner.png',
             'status' => $eventConfig['status'] ?? 'upcoming',
             'publicEventUrl' => $this->eventUrl($eventConfig['slug']),
-            'depositPhone' => SellerCheckoutService::MANUAL_DEPOSIT_PHONE,
+            'depositPhone' => $this->appSettingsService->sellerDepositPhone(),
         ];
     }
 
@@ -417,7 +422,7 @@ class SellerService
             'synced' => (bool) $sale['synced'],
             'emailSent' => (bool) $sale['email_sent'],
             'ticketCode' => $sale['ticket_code'],
-            'shareUrl' => $this->eventUrl((string) ($sale['event_slug'] ?? 'zangi-book-launch-mulungushi-lusaka')),
+            'shareUrl' => $this->eventUrl((string) ($sale['event_slug'] ?? $this->defaultEventSlug())),
         ];
     }
 
@@ -475,6 +480,16 @@ class SellerService
 
     private function eventUrl(string $slug): string
     {
-        return rtrim(self::EVENT_URL_PREFIX, '/').'/'.$slug;
+        return rtrim($this->publicEventBaseUrl(), '/').'/'.$slug;
+    }
+
+    private function publicEventBaseUrl(): string
+    {
+        return rtrim((string) config('app.url'), '/').'/events';
+    }
+
+    public function defaultEventSlug(): string
+    {
+        return $this->catalogService->defaultEventSlug() ?? 'event';
     }
 }

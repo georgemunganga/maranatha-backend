@@ -1,4 +1,4 @@
-@extends('emails.layouts.zangi-brand')
+@extends('emails.layouts.mgi-brand')
 
 @section('preheader', 'We received your message and will follow up soon.')
 @section('eyebrow', 'Contact')
@@ -10,7 +10,7 @@
 </p>
 
 <p style="margin:0 0 20px;font-size:16px;line-height:28px;color:#334155;">
-    Thanks for contacting Zangi. Your message is now in the queue for review and follow-up.
+    Thanks for contacting MGI. Your message is now in the queue for review and follow-up.
 </p>
 
 <div style="margin:0 0 24px;border:1px solid #e2e8f0;border-radius:20px;background-color:#f8fafc;padding:20px;">

@@ -22,7 +22,7 @@ class ContactMessageAdminMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'New Zangi contact message',
+            subject: 'New MGI contact message',
             replyTo: [
                 new \Illuminate\Mail\Mailables\Address(
                     $this->contactMessage->email,

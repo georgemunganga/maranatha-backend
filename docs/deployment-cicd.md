@@ -25,13 +25,13 @@ Set `DEPLOY_PATH` to the full Laravel project directory on the server, not just 
 Recommended structure:
 
 ```text
-/home/Zangi/web/app.zangisworld.com/backend
+/home/MGI/web/admin.maranathagi.org/backend
 ```
 
 Then point the domain web root to:
 
 ```text
-/home/Zangi/web/app.zangisworld.com/backend/public
+/home/MGI/web/admin.maranathagi.org/backend/public
 ```
 
 If hPanel cannot change the document root, use `DEPLOY_PUBLIC_PATH` and replace `public_html` with a symlink to the Laravel `public` directory.
@@ -39,8 +39,8 @@ If hPanel cannot change the document root, use `DEPLOY_PUBLIC_PATH` and replace 
 Example:
 
 ```text
-DEPLOY_PATH=/home/Zangi/web/app.zangisworld.com/backend
-DEPLOY_PUBLIC_PATH=/home/Zangi/web/app.zangisworld.com/public_html
+DEPLOY_PATH=/home/MGI/web/admin.maranathagi.org/backend
+DEPLOY_PUBLIC_PATH=/home/MGI/web/admin.maranathagi.org/public_html
 ```
 
 `DEPLOY_PUBLIC_PATH` only works safely if `public_html` is already removed or is already a symlink.
@@ -48,7 +48,7 @@ DEPLOY_PUBLIC_PATH=/home/Zangi/web/app.zangisworld.com/public_html
 For your server, if you are currently in:
 
 ```text
-/home/Zangi/web/app.zangisworld.com/public_html
+/home/MGI/web/admin.maranathagi.org/public_html
 ```
 
 you have two valid deployment modes.
@@ -58,7 +58,7 @@ you have two valid deployment modes.
 If the Laravel repo is already checked out inside `public_html`, use:
 
 ```text
-DEPLOY_PATH=/home/Zangi/web/app.zangisworld.com/public_html
+DEPLOY_PATH=/home/MGI/web/admin.maranathagi.org/public_html
 DEPLOY_PUBLIC_PATH=
 DEPLOY_REPOSITORY=
 ```
@@ -70,15 +70,15 @@ This tells Envoy to reuse the existing git checkout and its current `origin`.
 If you later want the cleaner Laravel structure, use:
 
 ```text
-DEPLOY_PATH=/home/Zangi/web/app.zangisworld.com/backend
-DEPLOY_PUBLIC_PATH=/home/Zangi/web/app.zangisworld.com/public_html
+DEPLOY_PATH=/home/MGI/web/admin.maranathagi.org/backend
+DEPLOY_PUBLIC_PATH=/home/MGI/web/admin.maranathagi.org/public_html
 DEPLOY_REPOSITORY=git@github.com:OWNER/REPO.git
 ```
 
 and make `public_html` point to:
 
 ```text
-/home/Zangi/web/app.zangisworld.com/backend/public
+/home/MGI/web/admin.maranathagi.org/backend/public
 ```
 
 ## GitHub Setup
@@ -141,7 +141,7 @@ If you are keeping the current server layout in `public_html`, you can skip this
 If you are moving to the recommended layout, create the target path:
 
 ```bash
-mkdir -p /home/Zangi/web/app.zangisworld.com/backend
+mkdir -p /home/MGI/web/admin.maranathagi.org/backend
 ```
 
 The server must also have Node.js and npm installed because this repo builds Vite assets during deploy.
@@ -161,7 +161,7 @@ If you want Envoy to clone the repo for the first time, or you want the server t
 Generate a deploy key on the server:
 
 ```bash
-ssh-keygen -t ed25519 -C "zangi-backend-server" -f ~/.ssh/id_ed25519_github
+ssh-keygen -t ed25519 -C "mgi-backend-server" -f ~/.ssh/id_ed25519_github
 ```
 
 Add this to `~/.ssh/config` on the server:
@@ -191,15 +191,15 @@ Then add that public key in GitHub:
 Create or edit the production app file in your active deploy path:
 
 ```bash
-/home/Zangi/web/app.zangisworld.com/public_html/.env
+/home/MGI/web/admin.maranathagi.org/public_html/.env
 ```
 
 Set real production values for:
 
 - `APP_ENV=production`
 - `APP_DEBUG=false`
-- `APP_URL=https://app.zangisworld.com`
-- `FRONTEND_URL=https://zangisworld.com`
+- `APP_URL=https://admin.maranathagi.org`
+- `FRONTEND_URL=https://maranathagi.org`
 - database credentials
 - SMTP credentials
 - Lenco keys
@@ -210,7 +210,7 @@ Set real production values for:
 If you keep the current layout, use:
 
 ```bash
-cd /home/Zangi/web/app.zangisworld.com/public_html
+cd /home/MGI/web/admin.maranathagi.org/public_html
 composer install --no-dev --prefer-dist --optimize-autoloader
 npm ci --include=dev
 npm run build
@@ -225,8 +225,8 @@ php artisan view:cache
 If you move to the recommended layout later, use:
 
 ```bash
-cd /home/Zangi/web/app.zangisworld.com/
-git pull --branch main git@github.com:georgemunganga/zangi-backend.git .
+cd /home/MGI/web/admin.maranathagi.org/
+git pull --branch main git@github.com:georgemunganga/maranatha-backend.git .
 composer install --no-dev --prefer-dist --optimize-autoloader
 npm ci --include=dev
 npm run build
@@ -243,13 +243,13 @@ php artisan view:cache
 Generate a key pair on your local machine for GitHub Actions:
 
 ```bash
-ssh-keygen -t ed25519 -C "github-actions-zangi-backend" -f zangi_backend_actions
+ssh-keygen -t ed25519 -C "github-actions-mgi-backend" -f mgi_backend_actions
 ```
 
 Use:
 
-- `zangi_backend_actions` as the value of the `DEPLOY_SSH_KEY` GitHub secret
-- `zangi_backend_actions.pub` in:
+- `mgi_backend_actions` as the value of the `DEPLOY_SSH_KEY` GitHub secret
+- `mgi_backend_actions.pub` in:
 
 ```bash
 /root/.ssh/authorized_keys
@@ -293,7 +293,7 @@ php artisan view:cache
 If the app is already checked out in:
 
 ```text
-/home/Zangi/web/app.zangisworld.com/public_html
+/home/MGI/web/admin.maranathagi.org/public_html
 ```
 
 use these GitHub secrets:
@@ -302,7 +302,7 @@ use these GitHub secrets:
 DEPLOY_HOST=admin
 DEPLOY_PORT=22
 DEPLOY_USER=root
-DEPLOY_PATH=/home/Zangi/web/app.zangisworld.com/public_html
+DEPLOY_PATH=/home/MGI/web/admin.maranathagi.org/public_html
 DEPLOY_PUBLIC_PATH=
 DEPLOY_REPOSITORY=
 DEPLOY_NPM_BIN=npm
@@ -316,16 +316,16 @@ In this mode, Envoy will reuse the existing git remote in `public_html`.
 If you decide to restructure later, run this on the server as `root`:
 
 ```bash
-mkdir -p /home/Zangi/web/app.zangisworld.com/backend
-mv /home/Zangi/web/app.zangisworld.com/public_html /home/Zangi/web/app.zangisworld.com/public_html_backup_$(date +%F_%H-%M-%S)
-ln -s /home/Zangi/web/app.zangisworld.com/backend/public /home/Zangi/web/app.zangisworld.com/public_html
+mkdir -p /home/MGI/web/admin.maranathagi.org/backend
+mv /home/MGI/web/admin.maranathagi.org/public_html /home/MGI/web/admin.maranathagi.org/public_html_backup_$(date +%F_%H-%M-%S)
+ln -s /home/MGI/web/admin.maranathagi.org/backend/public /home/MGI/web/admin.maranathagi.org/public_html
 ```
 
 Then use:
 
 ```text
-DEPLOY_PATH=/home/Zangi/web/app.zangisworld.com/backend
-DEPLOY_PUBLIC_PATH=/home/Zangi/web/app.zangisworld.com/public_html
+DEPLOY_PATH=/home/MGI/web/admin.maranathagi.org/backend
+DEPLOY_PUBLIC_PATH=/home/MGI/web/admin.maranathagi.org/public_html
 DEPLOY_REPOSITORY=git@github.com:OWNER/REPO.git
 ```
 

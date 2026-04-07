@@ -1,4 +1,4 @@
-@servers(['production' => 'zangi-production'])
+@servers(['production' => 'mgi-production'])
 
 @setup
     $deployPath = rtrim(env('DEPLOY_PATH', ''), '/');

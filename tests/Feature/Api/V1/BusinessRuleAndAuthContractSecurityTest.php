@@ -21,10 +21,10 @@ class BusinessRuleAndAuthContractSecurityTest extends TestCase
             'phone' => '+260111111111',
             'channel' => 'mobile-money',
             'currency' => 'ZMW',
-            'returnPath' => '/checkout/zangi-flag-of-kindness?format=digital',
+            'returnPath' => '/checkout/mgi-community-resource-guide?format=digital',
             'customerName' => 'Buyer',
             'metadata' => [
-                'productSlug' => 'zangi-flag-of-kindness',
+                'productSlug' => 'mgi-community-resource-guide',
                 'formatType' => 'digital',
                 'quantity' => 1,
             ],
@@ -36,7 +36,7 @@ class BusinessRuleAndAuthContractSecurityTest extends TestCase
     public function test_book_checkout_intent_rejects_zambian_digital_book_orders(): void
     {
         $this->postJson('/api/v1/checkout/book-orders/online-intent', [
-            'productSlug' => 'zangi-flag-of-kindness',
+            'productSlug' => 'mgi-community-resource-guide',
             'formatType' => 'digital',
             'quantity' => 1,
             'buyerType' => 'individual',
@@ -44,7 +44,7 @@ class BusinessRuleAndAuthContractSecurityTest extends TestCase
             'phone' => '+260111111111',
             'currency' => 'ZMW',
             'paymentMethod' => 'mobile-money',
-            'returnPath' => '/checkout/zangi-flag-of-kindness?format=digital',
+            'returnPath' => '/checkout/mgi-community-resource-guide?format=digital',
         ])
             ->assertStatus(422)
             ->assertJsonPath('message', 'Digital book orders are not available for Zambia checkout.');

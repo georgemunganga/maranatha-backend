@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Zangi Admin</title>
+        <title>MGI Admin</title>
         <link rel="icon" href="{{ asset('favicon.png') }}" type="image/png" />
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/admin/main.jsx'])

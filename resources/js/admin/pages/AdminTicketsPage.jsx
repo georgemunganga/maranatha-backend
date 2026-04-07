@@ -195,7 +195,7 @@ export function AdminTicketsPage() {
                             <span>Validation screen</span>
                         </Link>
                         <Link
-                            className="inline-flex items-center gap-2 rounded-2xl bg-[color:var(--admin-ink)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-black"
+                            className="inline-flex items-center gap-2 rounded-2xl bg-[color:var(--admin-accent)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[color:var(--admin-accent-strong)]"
                             to="/admin/manual-sales"
                         >
                             <ArrowUpRight className="h-4.5 w-4.5" />

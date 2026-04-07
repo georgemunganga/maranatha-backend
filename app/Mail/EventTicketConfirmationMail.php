@@ -27,7 +27,7 @@ class EventTicketConfirmationMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your Zangi event ticket is ready',
+            subject: 'Your MGI event ticket is ready',
         );
     }
 

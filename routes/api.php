@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\Admin\AuthController as AdminAuthController;
+use App\Http\Controllers\Api\V1\Admin\CatalogEventController as AdminCatalogEventController;
+use App\Http\Controllers\Api\V1\Admin\CatalogProductController as AdminCatalogProductController;
+use App\Http\Controllers\Api\V1\Admin\SettingsController as AdminSettingsController;
 use App\Http\Controllers\Api\V1\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Api\V1\Admin\ReportController as AdminReportController;
 use App\Http\Controllers\Api\V1\Admin\TicketController as AdminTicketController;
@@ -77,6 +80,35 @@ Route::prefix('v1')->group(function (): void {
         Route::middleware('auth:admin')->group(function (): void {
             Route::get('/overview', AdminOverviewController::class);
             Route::get('/events', [AdminEventController::class, 'index']);
+            Route::prefix('catalog')->group(function (): void {
+                Route::get('/products/options', [AdminCatalogProductController::class, 'options']);
+                Route::get('/products', [AdminCatalogProductController::class, 'index']);
+                Route::post('/products', [AdminCatalogProductController::class, 'store']);
+                Route::get('/products/{product}', [AdminCatalogProductController::class, 'show']);
+                Route::put('/products/{product}', [AdminCatalogProductController::class, 'update']);
+                Route::post('/products/{product}/archive', [AdminCatalogProductController::class, 'archive']);
+                Route::post('/products/{product}/restore', [AdminCatalogProductController::class, 'restore']);
+                Route::post('/products/{product}/variants', [AdminCatalogProductController::class, 'storeVariant']);
+                Route::put('/products/{product}/variants/{variant}', [AdminCatalogProductController::class, 'updateVariant']);
+                Route::post('/products/{product}/variants/{variant}/archive', [AdminCatalogProductController::class, 'archiveVariant']);
+                Route::post('/products/{product}/variants/{variant}/restore', [AdminCatalogProductController::class, 'restoreVariant']);
+
+                Route::get('/events/options', [AdminCatalogEventController::class, 'options']);
+                Route::get('/events', [AdminCatalogEventController::class, 'index']);
+                Route::post('/events', [AdminCatalogEventController::class, 'store']);
+                Route::get('/events/{event}', [AdminCatalogEventController::class, 'show']);
+                Route::put('/events/{event}', [AdminCatalogEventController::class, 'update']);
+                Route::post('/events/{event}/archive', [AdminCatalogEventController::class, 'archive']);
+                Route::post('/events/{event}/restore', [AdminCatalogEventController::class, 'restore']);
+                Route::post('/events/{event}/ticket-types', [AdminCatalogEventController::class, 'storeTicketType']);
+                Route::put('/events/{event}/ticket-types/{ticketType}', [AdminCatalogEventController::class, 'updateTicketType']);
+                Route::post('/events/{event}/ticket-types/{ticketType}/archive', [AdminCatalogEventController::class, 'archiveTicketType']);
+                Route::post('/events/{event}/ticket-types/{ticketType}/restore', [AdminCatalogEventController::class, 'restoreTicketType']);
+                Route::post('/events/{event}/pricing-rounds', [AdminCatalogEventController::class, 'storePricingRound']);
+                Route::put('/events/{event}/pricing-rounds/{round}', [AdminCatalogEventController::class, 'updatePricingRound']);
+                Route::post('/events/{event}/pricing-rounds/{round}/archive', [AdminCatalogEventController::class, 'archivePricingRound']);
+                Route::post('/events/{event}/pricing-rounds/{round}/restore', [AdminCatalogEventController::class, 'restorePricingRound']);
+            });
             Route::post('/manual-sales', [AdminManualSalesController::class, 'store']);
             Route::post('/tickets/validate', [AdminTicketController::class, 'validateCode']);
             Route::get('/tickets', [AdminTicketController::class, 'index']);
@@ -106,6 +138,8 @@ Route::prefix('v1')->group(function (): void {
             Route::post('/payments/{paymentIntent}/mark-failed', [AdminPaymentController::class, 'markFailed']);
             Route::post('/payments/{paymentIntent}/refund', [AdminPaymentController::class, 'refund']);
             Route::post('/payments/{paymentIntent}/note', [AdminPaymentController::class, 'attachNote']);
+            Route::get('/settings/business', [AdminSettingsController::class, 'show']);
+            Route::put('/settings/business', [AdminSettingsController::class, 'update']);
             Route::get('/reports/summary', [AdminReportController::class, 'summary']);
             Route::get('/reports/export', [AdminReportController::class, 'export']);
 

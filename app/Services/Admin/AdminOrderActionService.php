@@ -348,7 +348,7 @@ class AdminOrderActionService
             return false;
         }
 
-        return ! Str::endsWith($normalizedEmail, '@walkin.zangi.local');
+        return ! Str::endsWith($normalizedEmail, '@walkin.mgi.local');
     }
 
     private function appendAdminNote(?string $currentNote, string $note): string

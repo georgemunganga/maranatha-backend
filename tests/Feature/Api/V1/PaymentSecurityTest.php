@@ -133,7 +133,7 @@ class PaymentSecurityTest extends TestCase
             'returnPath' => 'https://evil.example/collect',
             'customerName' => 'Buyer',
             'metadata' => [
-                'productSlug' => 'zangi-flag-of-kindness',
+                'productSlug' => 'mgi-community-resource-guide',
                 'formatType' => 'hardcopy',
                 'quantity' => 1,
             ],
@@ -143,7 +143,7 @@ class PaymentSecurityTest extends TestCase
     public function test_book_checkout_intent_rejects_absolute_return_path(): void
     {
         $this->postJson('/api/v1/checkout/book-orders/online-intent', [
-            'productSlug' => 'zangi-flag-of-kindness',
+            'productSlug' => 'mgi-community-resource-guide',
             'formatType' => 'hardcopy',
             'quantity' => 1,
             'buyerType' => 'individual',
@@ -183,8 +183,8 @@ class PaymentSecurityTest extends TestCase
             'email' => $portalUser->email,
             'phone' => $portalUser->phone,
             'organization_name' => null,
-            'product_slug' => 'zangi-flag-of-kindness',
-            'product_title' => 'Zangi: The Flag of Kindness',
+            'product_slug' => 'mgi-community-resource-guide',
+            'product_title' => 'MGI Community Resource Guide',
             'format' => 'hardcopy',
             'quantity' => 1,
             'currency' => $currency,
@@ -210,11 +210,11 @@ class PaymentSecurityTest extends TestCase
             'payment_method' => $paymentMethod,
             'status' => 'Pending',
             'lenco_payload' => [
-                'productSlug' => 'zangi-flag-of-kindness',
+                'productSlug' => 'mgi-community-resource-guide',
                 'formatType' => 'hardcopy',
                 'quantity' => 1,
             ],
-            'return_path' => '/checkout/zangi-flag-of-kindness?format=hardcopy',
+            'return_path' => '/checkout/mgi-community-resource-guide?format=hardcopy',
         ]);
 
         return [$order, $paymentIntent];

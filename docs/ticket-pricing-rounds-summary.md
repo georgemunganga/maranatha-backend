@@ -4,7 +4,7 @@
 The ticket sales system now supports **3 pricing rounds** with dynamic pricing based on the current date.
 
 ## Event Schedule
-**Event:** Zangi's Flag Book Launch  
+**Event:** MGI's Flag Book Launch  
 **Date:** May 3, 2026  
 **Venue:** NIPA Conference Hall, Lusaka  
 **Sales Period:** April 25 - May 3, 2026
@@ -21,7 +21,7 @@ The ticket sales system now supports **3 pricing rounds** with dynamic pricing b
 
 ### Backend (PHP)
 
-1. **`config/zangi_catalog.php`**
+1. **`config/mgi_catalog.php`**
    - Updated sales dates: April 25 - May 3, 2026
    - Configured 3 pricing rounds with correct dates and prices
    - Event date changed to May 3, 2026
@@ -98,8 +98,8 @@ GET /api/v1/admin/events
 {
   "data": [
     {
-      "slug": "zangi-book-launch-mulungushi-lusaka",
-      "title": "Zangi's Flag Book Launch",
+      "slug": "mgi-book-launch-mulungushi-lusaka",
+      "title": "MGI's Flag Book Launch",
       "dateLabel": "May 3, 2026",
       "timeLabel": "14:00 PM - 16:30 PM",
       "venue": "NIPA Conference Hall, Lusaka",

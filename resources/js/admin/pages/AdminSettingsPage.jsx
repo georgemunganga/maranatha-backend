@@ -1,6 +1,11 @@
 import { Clock3, KeyRound, ShieldCheck, UserCircle2 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAdminAuth } from '../auth/AdminAuthProvider';
+import {
+    extractApiErrorMessage,
+    fetchAdminBusinessSettings,
+    updateAdminBusinessSettings,
+} from '../api/adminApiClient';
 import { AdminPageHeader } from '../components/AdminPageHeader';
 import { AdminSectionCard } from '../components/AdminSectionCard';
 
@@ -25,13 +30,61 @@ function Input(props) {
 }
 
 export function AdminSettingsPage() {
-    const { changePassword, isChangingPassword, user } = useAdminAuth();
+    const { accessToken, changePassword, isChangingPassword, user } = useAdminAuth();
     const [passwordForm, setPasswordForm] = useState({
         currentPassword: '',
         nextPassword: '',
         confirmPassword: '',
     });
+    const [businessForm, setBusinessForm] = useState({
+        buyerTypes: 'individual, corporate, wholesale',
+        siteCurrency: 'ZMW',
+        usdToSiteRate: '28',
+        walkInEmailDomain: 'walkin.mgi.local',
+        sellerDepositPhone: '+260972931526',
+    });
     const [feedback, setFeedback] = useState(null);
+    const [businessFeedback, setBusinessFeedback] = useState(null);
+    const [isLoadingBusinessSettings, setIsLoadingBusinessSettings] = useState(true);
+    const [isSavingBusinessSettings, setIsSavingBusinessSettings] = useState(false);
+
+    useEffect(() => {
+        let cancelled = false;
+
+        fetchAdminBusinessSettings(accessToken)
+            .then((response) => {
+                if (cancelled) {
+                    return;
+                }
+
+                const settings = response.settings ?? {};
+
+                setBusinessForm({
+                    buyerTypes: Array.isArray(settings.buyerTypes) ? settings.buyerTypes.join(', ') : '',
+                    siteCurrency: settings.siteCurrency ?? 'ZMW',
+                    usdToSiteRate: String(settings.usdToSiteRate ?? '28'),
+                    walkInEmailDomain: settings.walkInEmailDomain ?? 'walkin.mgi.local',
+                    sellerDepositPhone: settings.sellerDepositPhone ?? '+260972931526',
+                });
+            })
+            .catch((error) => {
+                if (!cancelled) {
+                    setBusinessFeedback({
+                        tone: 'error',
+                        message: extractApiErrorMessage(error, 'Unable to load business settings.'),
+                    });
+                }
+            })
+            .finally(() => {
+                if (!cancelled) {
+                    setIsLoadingBusinessSettings(false);
+                }
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [accessToken]);
 
     const handlePasswordSave = async (event) => {
         event.preventDefault();
@@ -66,6 +119,46 @@ export function AdminSettingsPage() {
                 tone: 'error',
                 message: error.message,
             });
+        }
+    };
+
+    const handleBusinessSave = async (event) => {
+        event.preventDefault();
+        setBusinessFeedback(null);
+        setIsSavingBusinessSettings(true);
+
+        try {
+            const response = await updateAdminBusinessSettings(accessToken, {
+                buyerTypes: businessForm.buyerTypes
+                    .split(',')
+                    .map((value) => value.trim().toLowerCase())
+                    .filter(Boolean),
+                siteCurrency: businessForm.siteCurrency.trim().toUpperCase(),
+                usdToSiteRate: Number(businessForm.usdToSiteRate),
+                walkInEmailDomain: businessForm.walkInEmailDomain.trim().toLowerCase(),
+                sellerDepositPhone: businessForm.sellerDepositPhone.trim(),
+            });
+
+            const settings = response.settings ?? {};
+
+            setBusinessForm({
+                buyerTypes: Array.isArray(settings.buyerTypes) ? settings.buyerTypes.join(', ') : '',
+                siteCurrency: settings.siteCurrency ?? 'ZMW',
+                usdToSiteRate: String(settings.usdToSiteRate ?? '28'),
+                walkInEmailDomain: settings.walkInEmailDomain ?? 'walkin.mgi.local',
+                sellerDepositPhone: settings.sellerDepositPhone ?? '+260972931526',
+            });
+            setBusinessFeedback({
+                tone: 'success',
+                message: response.message ?? 'Business settings updated.',
+            });
+        } catch (error) {
+            setBusinessFeedback({
+                tone: 'error',
+                message: extractApiErrorMessage(error, 'Unable to update business settings.'),
+            });
+        } finally {
+            setIsSavingBusinessSettings(false);
         }
     };
 
@@ -185,7 +278,7 @@ export function AdminSettingsPage() {
                             />
                         </Field>
                         <button
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[color:var(--admin-ink)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-black disabled:cursor-not-allowed disabled:opacity-70"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[color:var(--admin-accent)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[color:var(--admin-accent-strong)] disabled:cursor-not-allowed disabled:opacity-70"
                             disabled={isChangingPassword}
                             type="submit"
                         >
@@ -195,6 +288,95 @@ export function AdminSettingsPage() {
                     </form>
                 </AdminSectionCard>
             </section>
+
+            <AdminSectionCard eyebrow="Business" title="Operational settings">
+                {businessFeedback?.message ? (
+                    <div
+                        className={`mb-4 rounded-2xl px-4 py-3 text-sm ${
+                            businessFeedback.tone === 'error'
+                                ? 'border border-rose-200 bg-rose-50 text-rose-700'
+                                : 'border border-[color:var(--admin-border)] bg-[color:var(--admin-accent-soft)] text-[color:var(--admin-accent)]'
+                        }`}
+                    >
+                        {businessFeedback.message}
+                    </div>
+                ) : null}
+
+                <form className="space-y-4" onSubmit={handleBusinessSave}>
+                    <div className="grid gap-4 md:grid-cols-2">
+                        <Field label="Buyer types">
+                            <Input
+                                disabled={isLoadingBusinessSettings || isSavingBusinessSettings}
+                                onChange={(event) =>
+                                    setBusinessForm((current) => ({ ...current, buyerTypes: event.target.value }))
+                                }
+                                placeholder="individual, corporate, wholesale"
+                                type="text"
+                                value={businessForm.buyerTypes}
+                            />
+                        </Field>
+                        <Field label="Site currency">
+                            <Input
+                                disabled={isLoadingBusinessSettings || isSavingBusinessSettings}
+                                maxLength={3}
+                                onChange={(event) =>
+                                    setBusinessForm((current) => ({ ...current, siteCurrency: event.target.value }))
+                                }
+                                type="text"
+                                value={businessForm.siteCurrency}
+                            />
+                        </Field>
+                    </div>
+
+                    <div className="grid gap-4 md:grid-cols-2">
+                        <Field label="USD to site rate">
+                            <Input
+                                disabled={isLoadingBusinessSettings || isSavingBusinessSettings}
+                                min="0.0001"
+                                onChange={(event) =>
+                                    setBusinessForm((current) => ({ ...current, usdToSiteRate: event.target.value }))
+                                }
+                                step="0.0001"
+                                type="number"
+                                value={businessForm.usdToSiteRate}
+                            />
+                        </Field>
+                        <Field label="Seller deposit phone">
+                            <Input
+                                disabled={isLoadingBusinessSettings || isSavingBusinessSettings}
+                                onChange={(event) =>
+                                    setBusinessForm((current) => ({ ...current, sellerDepositPhone: event.target.value }))
+                                }
+                                type="text"
+                                value={businessForm.sellerDepositPhone}
+                            />
+                        </Field>
+                    </div>
+
+                    <Field label="Walk-in email domain">
+                        <Input
+                            disabled={isLoadingBusinessSettings || isSavingBusinessSettings}
+                            onChange={(event) =>
+                                setBusinessForm((current) => ({ ...current, walkInEmailDomain: event.target.value }))
+                            }
+                            type="text"
+                            value={businessForm.walkInEmailDomain}
+                        />
+                    </Field>
+
+                    <div className="rounded-2xl border border-[color:var(--admin-border)] bg-stone-50 px-4 py-3 text-sm text-[color:var(--admin-muted)]">
+                        These settings now drive checkout validation, catalog pricing conversions, walk-in/manual sale emails, and seller deposit instructions.
+                    </div>
+
+                    <button
+                        className="inline-flex items-center justify-center rounded-2xl bg-[color:var(--admin-accent)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[color:var(--admin-accent-strong)] disabled:cursor-not-allowed disabled:opacity-70"
+                        disabled={isLoadingBusinessSettings || isSavingBusinessSettings}
+                        type="submit"
+                    >
+                        {isSavingBusinessSettings ? 'Saving settings...' : 'Save business settings'}
+                    </button>
+                </form>
+            </AdminSectionCard>
         </div>
     );
 }

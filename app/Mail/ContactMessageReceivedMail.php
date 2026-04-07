@@ -22,7 +22,7 @@ class ContactMessageReceivedMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'We received your Zangi message',
+            subject: 'We received your MGI message',
         );
     }
 

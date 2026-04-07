@@ -33,6 +33,8 @@ class CheckoutService
         $order = Order::create([
             'reference' => $this->makeReference('ZG'),
             'portal_user_id' => $portalUser->id,
+            'product_id' => $book['id'] ?? null,
+            'product_variant_id' => $format['id'] ?? null,
             'buyer_type' => $payload['buyerType'],
             'email' => $payload['email'],
             'phone' => $payload['phone'],
@@ -84,6 +86,8 @@ class CheckoutService
         $order = Order::create([
             'reference' => $this->makeReference('ZG'),
             'portal_user_id' => $portalUser->id,
+            'product_id' => $book['id'] ?? null,
+            'product_variant_id' => $format['id'] ?? null,
             'buyer_type' => $payload['buyerType'],
             'email' => $payload['email'],
             'phone' => $payload['phone'],
@@ -122,6 +126,9 @@ class CheckoutService
         $ticketPurchase = TicketPurchase::create([
             'reference' => $this->makeReference('ZT'),
             'portal_user_id' => $portalUser->id,
+            'event_id' => $event['id'] ?? null,
+            'event_ticket_type_id' => $ticketType['catalog_ticket_type_id'] ?? null,
+            'event_ticket_round_id' => $ticketType['pricing_round_id'] ?? null,
             'buyer_type' => $payload['buyerType'],
             'email' => $payload['email'],
             'phone' => $payload['phone'],

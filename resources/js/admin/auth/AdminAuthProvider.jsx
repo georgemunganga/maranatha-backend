@@ -7,7 +7,7 @@ import {
     logoutAdmin,
 } from '../api/adminApiClient';
 
-const ADMIN_ACCESS_TOKEN_KEY = 'zangi.admin.access_token';
+const ADMIN_ACCESS_TOKEN_KEY = 'mgi.admin.access_token';
 const AdminAuthContext = createContext(null);
 
 function persistAccessToken(accessToken) {

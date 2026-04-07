@@ -1,1 +1,1 @@
-# maranatha-backend
+# MGI Admin Backend

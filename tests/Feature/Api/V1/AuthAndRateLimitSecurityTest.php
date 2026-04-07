@@ -123,7 +123,7 @@ class AuthAndRateLimitSecurityTest extends TestCase
     {
         for ($attempt = 0; $attempt < 6; $attempt += 1) {
             $this->postJson('/api/v1/checkout/book-orders/cod', [
-                'productSlug' => 'zangi-flag-of-kindness',
+                'productSlug' => 'mgi-community-resource-guide',
                 'formatType' => 'hardcopy',
                 'quantity' => 1,
                 'buyerType' => 'individual',
@@ -134,7 +134,7 @@ class AuthAndRateLimitSecurityTest extends TestCase
         }
 
         $this->postJson('/api/v1/checkout/book-orders/cod', [
-            'productSlug' => 'zangi-flag-of-kindness',
+            'productSlug' => 'mgi-community-resource-guide',
             'formatType' => 'hardcopy',
             'quantity' => 1,
             'buyerType' => 'individual',
