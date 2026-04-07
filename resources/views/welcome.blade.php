@@ -6,7 +6,7 @@
 
         <title>{{ config('app.name', 'Laravel') }}</title>
 
-        <link rel="icon" href="{{ asset('favicon.png') }}" type="image/png" />
+        <link rel="icon" href="{{ asset('mgi-logo.svg') }}" type="image/svg+xml" />
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">

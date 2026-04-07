@@ -1,4 +1,4 @@
-import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { adminSections } from '../config/navigation';
 
@@ -14,13 +14,13 @@ function getNavLinkClass(isActive) {
 export function AdminSidebar() {
     return (
         <aside className="hidden border-r border-[color:var(--admin-border)] bg-[color:var(--admin-surface)] px-4 py-5 md:flex md:flex-col">
-            <div className="inline-flex w-fit items-center rounded-full border border-[color:var(--admin-border)] bg-white px-4 py-2 text-sm font-semibold tracking-[0.18em] text-[color:var(--admin-accent)]">
-                MGI ADMIN
+            <div className="inline-flex w-fit items-center rounded-full border border-[color:var(--admin-border)] bg-white px-3 py-2 shadow-sm">
+                <img alt="MGI" className="h-8 w-auto" src="/mgi-logo.svg" />
             </div>
             <div className="rounded-[1.9rem] bg-[linear-gradient(145deg,var(--admin-accent)_0%,var(--admin-accent-strong)_68%,var(--admin-secondary)_100%)] px-5 py-5 text-[color:var(--admin-surface-strong)] shadow-[0_24px_48px_rgba(24,0,173,0.28)]">
                 <div className="mt-5 flex items-start gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-[1.2rem] bg-white/14 text-white ring-1 ring-white/18">
-                        <ShieldCheck className="h-6 w-6" />
+                    <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-[1.2rem] bg-white/14 ring-1 ring-white/18">
+                        <img alt="MGI" className="h-8 w-auto" src="/mgi-logo.svg" />
                     </div>
                     <div>
                         <p className="text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-white/72">

@@ -50,9 +50,7 @@ export function AdminLoginPage() {
             <div className="mx-auto flex min-h-[calc(100vh-5rem)] min-w-0 max-w-md items-center">
                 <section className="min-w-0 w-full rounded-[2rem] border border-[color:var(--admin-border)] bg-[color:var(--admin-surface-strong)] p-6 shadow-[0_28px_70px_rgba(23,33,38,0.10)] md:p-8">
                     <div className="mb-6">
-                        <p className="text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-[color:var(--admin-accent)]">
-                            MGI Admin
-                        </p>
+                        <img alt="MGI" className="h-12 w-auto" src="/mgi-logo.svg" />
                         <h1 className="mt-3 text-3xl font-semibold text-[color:var(--admin-ink)]">Sign in</h1>
                         <p className="mt-2 text-sm leading-6 text-[color:var(--admin-muted)]">
                             Use your admin email and password.
