@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('phone');
             $table->string('program_interest')->nullable();
             $table->string('currency', 8)->default('ZMW');
-            $table->decimal('amount', 12, 2)->default(20);
+            $table->decimal('amount', 12, 2);
             $table->string('payment_status', 64)->default('Pending');
             $table->string('payment_method', 64);
             $table->string('source', 32)->default('online');

@@ -182,7 +182,7 @@ class CheckoutService
             'buyerType' => 'individual',
         ]);
         $quantity = (int) $payload['quantity'];
-        $unitPrice = 120.00;
+        $unitPrice = $this->masterclassAmount();
         $total = round($unitPrice * $quantity, 2);
         $masterclass = (string) $payload['masterclass'];
 
@@ -259,8 +259,8 @@ class CheckoutService
             'buyer_name' => $payload['name'],
             'quantity' => $quantity,
             'currency' => 'ZMW',
-            'unit_price' => 120.00,
-            'total' => round(120.00 * $quantity, 2),
+            'unit_price' => $this->masterclassAmount(),
+            'total' => round($this->masterclassAmount() * $quantity, 2),
             'status' => 'Pending',
             'source' => 'manual_request',
             'admin_notes' => $payload['notes'] ?? 'Manual/physical payment request from public website.',
@@ -283,7 +283,7 @@ class CheckoutService
             'phone' => $payload['phone'],
             'program_interest' => ($payload['programInterest'] ?? null) ?: null,
             'currency' => 'ZMW',
-            'amount' => 20.00,
+            'amount' => $this->membershipAmount(),
             'payment_status' => 'Pending',
             'payment_method' => $payload['paymentMethod'],
             'source' => 'website',
@@ -297,7 +297,7 @@ class CheckoutService
             'buyer_type' => 'individual',
             'email' => $payload['email'],
             'currency' => 'ZMW',
-            'amount' => 20.00,
+            'amount' => $this->membershipAmount(),
             'payment_method' => $payload['paymentMethod'],
             'status' => 'Pending',
             'lenco_payload' => [
@@ -327,7 +327,7 @@ class CheckoutService
             'phone' => $payload['phone'],
             'program_interest' => ($payload['programInterest'] ?? null) ?: null,
             'currency' => 'ZMW',
-            'amount' => 20.00,
+            'amount' => $this->membershipAmount(),
             'payment_status' => 'Pending Manual Confirmation',
             'payment_method' => 'physical',
             'source' => 'manual_request',
@@ -397,6 +397,16 @@ class CheckoutService
         return $formatType === 'digital'
             ? ['Received', 'Confirmed', 'Preparing', 'Ready to Download']
             : ['Received', 'Confirmed', 'Processing', 'Shipped', 'Delivered'];
+    }
+
+    private function membershipAmount(): float
+    {
+        return round((float) config('mgi_pricing.membership.amount'), 2);
+    }
+
+    private function masterclassAmount(): float
+    {
+        return round((float) config('mgi_pricing.masterclass.amount'), 2);
     }
 
     private function findOrCreatePortalUserForPurchase(array $payload): PortalUser
