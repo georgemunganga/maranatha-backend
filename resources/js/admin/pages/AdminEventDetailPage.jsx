@@ -33,7 +33,7 @@ const EMPTY_TICKET_TYPE = {
     id: null,
     code: '',
     label: '',
-    status: 'draft',
+    status: 'active',
     priceStrategy: 'fixed',
     fixedPriceCurrency: 'ZMW',
     fixedPriceAmount: 0,
@@ -261,6 +261,11 @@ export function AdminEventDetailPage() {
                                     <option value="rounds">Rounds</option>
                                 </Select>
                             </div>
+                            <Select onChange={(event) => setTicketTypeForm((current) => ({ ...current, status: event.target.value }))} value={ticketTypeForm.status}>
+                                <option value="active">Active</option>
+                                <option value="draft">Draft</option>
+                                <option value="archived">Archived</option>
+                            </Select>
                             <Input min="0" onChange={(event) => setTicketTypeForm((current) => ({ ...current, fixedPriceAmount: Number(event.target.value) }))} placeholder="Fixed price" step="0.01" type="number" value={ticketTypeForm.fixedPriceAmount} />
                             <button className="inline-flex rounded-2xl bg-[color:var(--admin-accent)] px-4 py-3 text-sm font-semibold text-white" disabled={isSaving} type="submit">
                                 {ticketTypeForm.id ? 'Update ticket type' : 'Add ticket type'}
