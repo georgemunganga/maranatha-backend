@@ -4,6 +4,7 @@ namespace App\Services;
 
 use Throwable;
 use App\Models\Order;
+use App\Models\Membership;
 use App\Models\PortalUser;
 use App\Mail\BookOrderConfirmationMail;
 use App\Models\PaymentIntent;
@@ -174,6 +175,166 @@ class CheckoutService
         return compact('ticketPurchase', 'paymentIntent', 'unitPrice', 'total');
     }
 
+    public function createPendingMasterclassRegistration(array $payload): array
+    {
+        $portalUser = $this->findOrCreatePortalUserForPurchase([
+            ...$payload,
+            'buyerType' => 'individual',
+        ]);
+        $quantity = (int) $payload['quantity'];
+        $unitPrice = 120.00;
+        $total = round($unitPrice * $quantity, 2);
+        $masterclass = (string) $payload['masterclass'];
+
+        $ticketPurchase = TicketPurchase::create([
+            'reference' => $this->makeReference('ZT'),
+            'portal_user_id' => $portalUser->id,
+            'buyer_type' => 'individual',
+            'email' => $payload['email'],
+            'phone' => $payload['phone'],
+            'organization_name' => null,
+            'event_slug' => Str::slug($masterclass) ?: 'mgi-masterclass',
+            'event_title' => $masterclass,
+            'date_label' => 'To be confirmed',
+            'time_label' => 'To be confirmed',
+            'location_label' => 'MGI training venue / to be confirmed',
+            'ticket_type_id' => 'masterclass',
+            'ticket_type_label' => 'Masterclass Registration',
+            'ticket_holder_name' => $payload['name'],
+            'buyer_name' => $payload['name'],
+            'quantity' => $quantity,
+            'currency' => 'ZMW',
+            'unit_price' => $unitPrice,
+            'total' => $total,
+            'status' => 'Pending',
+            'source' => 'website',
+            'admin_notes' => $payload['notes'] ?? null,
+        ]);
+
+        $paymentIntent = PaymentIntent::create([
+            'reference' => $this->makeReference('LEN'),
+            'purchase_type' => 'masterclass',
+            'purchase_id' => $ticketPurchase->id,
+            'buyer_type' => 'individual',
+            'email' => $payload['email'],
+            'currency' => 'ZMW',
+            'amount' => $total,
+            'payment_method' => $payload['paymentMethod'],
+            'status' => 'Pending',
+            'lenco_payload' => [
+                'masterclass' => $masterclass,
+                'quantity' => $quantity,
+                'source' => 'website',
+            ],
+            'return_path' => $payload['returnPath'],
+        ]);
+
+        return compact('ticketPurchase', 'paymentIntent', 'unitPrice', 'total');
+    }
+
+    public function createManualMasterclassRegistration(array $payload): TicketPurchase
+    {
+        $portalUser = $this->findOrCreatePortalUserForPurchase([
+            ...$payload,
+            'buyerType' => 'individual',
+        ]);
+        $quantity = (int) $payload['quantity'];
+        $masterclass = (string) $payload['masterclass'];
+
+        return TicketPurchase::create([
+            'reference' => $this->makeReference('ZT'),
+            'portal_user_id' => $portalUser->id,
+            'buyer_type' => 'individual',
+            'email' => $payload['email'],
+            'phone' => $payload['phone'],
+            'organization_name' => null,
+            'event_slug' => Str::slug($masterclass) ?: 'mgi-masterclass',
+            'event_title' => $masterclass,
+            'date_label' => 'To be confirmed',
+            'time_label' => 'To be confirmed',
+            'location_label' => 'MGI training venue / to be confirmed',
+            'ticket_type_id' => 'masterclass',
+            'ticket_type_label' => 'Masterclass Registration',
+            'ticket_holder_name' => $payload['name'],
+            'buyer_name' => $payload['name'],
+            'quantity' => $quantity,
+            'currency' => 'ZMW',
+            'unit_price' => 120.00,
+            'total' => round(120.00 * $quantity, 2),
+            'status' => 'Pending',
+            'source' => 'manual_request',
+            'admin_notes' => $payload['notes'] ?? 'Manual/physical payment request from public website.',
+        ]);
+    }
+
+    public function createPendingMembership(array $payload): array
+    {
+        $portalUser = $this->findOrCreatePortalUserForPurchase([
+            ...$payload,
+            'buyerType' => 'individual',
+            'organizationName' => null,
+        ]);
+
+        $membership = Membership::create([
+            'reference' => $this->makeReference('MBR'),
+            'portal_user_id' => $portalUser->id,
+            'name' => $payload['name'],
+            'email' => $payload['email'],
+            'phone' => $payload['phone'],
+            'program_interest' => ($payload['programInterest'] ?? null) ?: null,
+            'currency' => 'ZMW',
+            'amount' => 20.00,
+            'payment_status' => 'Pending',
+            'payment_method' => $payload['paymentMethod'],
+            'source' => 'website',
+            'notes' => $payload['notes'] ?? null,
+        ]);
+
+        $paymentIntent = PaymentIntent::create([
+            'reference' => $this->makeReference('LEN'),
+            'purchase_type' => 'membership',
+            'purchase_id' => $membership->id,
+            'buyer_type' => 'individual',
+            'email' => $payload['email'],
+            'currency' => 'ZMW',
+            'amount' => 20.00,
+            'payment_method' => $payload['paymentMethod'],
+            'status' => 'Pending',
+            'lenco_payload' => [
+                'membershipReference' => $membership->reference,
+                'programInterest' => $membership->program_interest,
+                'source' => 'website',
+            ],
+            'return_path' => $payload['returnPath'],
+        ]);
+
+        return compact('membership', 'paymentIntent');
+    }
+
+    public function createManualMembership(array $payload): Membership
+    {
+        $portalUser = $this->findOrCreatePortalUserForPurchase([
+            ...$payload,
+            'buyerType' => 'individual',
+            'organizationName' => null,
+        ]);
+
+        return Membership::create([
+            'reference' => $this->makeReference('MBR'),
+            'portal_user_id' => $portalUser->id,
+            'name' => $payload['name'],
+            'email' => $payload['email'],
+            'phone' => $payload['phone'],
+            'program_interest' => ($payload['programInterest'] ?? null) ?: null,
+            'currency' => 'ZMW',
+            'amount' => 20.00,
+            'payment_status' => 'Pending Manual Confirmation',
+            'payment_method' => 'physical',
+            'source' => 'manual_request',
+            'notes' => $payload['notes'] ?? 'Manual/physical payment request from public website.',
+        ]);
+    }
+
     public function finalizePaymentIntent(PaymentIntent $paymentIntent): array
     {
         if ($paymentIntent->purchase_type === 'book-order') {
@@ -198,6 +359,17 @@ class CheckoutService
             }
 
             return ['purchaseType' => 'book-order', 'purchase' => $order];
+        }
+
+        if ($paymentIntent->purchase_type === 'membership') {
+            $membership = Membership::query()->findOrFail($paymentIntent->purchase_id);
+            $membership->forceFill([
+                'payment_status' => 'Paid',
+                'starts_at' => $membership->starts_at ?: now(),
+                'expires_at' => $membership->expires_at ?: now()->addYear(),
+            ])->save();
+
+            return ['purchaseType' => 'membership', 'purchase' => $membership];
         }
 
         $ticketPurchase = TicketPurchase::query()->findOrFail($paymentIntent->purchase_id);

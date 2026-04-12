@@ -21,6 +21,8 @@ use App\Http\Controllers\Api\V1\Seller\SellerController;
 use App\Http\Controllers\Api\V1\BookCheckoutController;
 use App\Http\Controllers\Api\V1\ContactMessageController;
 use App\Http\Controllers\Api\V1\EventTicketCheckoutController;
+use App\Http\Controllers\Api\V1\MasterclassCheckoutController;
+use App\Http\Controllers\Api\V1\MembershipCheckoutController;
 use App\Http\Controllers\Api\V1\PaymentController;
 use App\Http\Controllers\Api\V1\PortalController;
 use Illuminate\Support\Facades\Route;
@@ -46,6 +48,8 @@ Route::prefix('v1')->group(function (): void {
         Route::post('/book-orders/online-intent', [BookCheckoutController::class, 'createOnlineIntent']);
         Route::post('/book-orders/cod', [BookCheckoutController::class, 'createCashOnDeliveryOrder']);
         Route::post('/event-tickets/online-intent', [EventTicketCheckoutController::class, 'createOnlineIntent']);
+        Route::post('/masterclasses', [MasterclassCheckoutController::class, 'create']);
+        Route::post('/memberships', [MembershipCheckoutController::class, 'create']);
     });
 
     Route::post('/payments/lenco/intent', [PaymentController::class, 'intent'])

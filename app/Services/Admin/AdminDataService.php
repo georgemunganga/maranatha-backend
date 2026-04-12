@@ -4,6 +4,7 @@ namespace App\Services\Admin;
 
 use Carbon\Carbon;
 use App\Models\Order;
+use App\Models\Membership;
 use App\Models\PortalUser;
 use App\Models\PaymentIntent;
 use App\Models\TicketPurchase;
@@ -13,12 +14,14 @@ use App\Models\ContactMessage;
 use App\Services\AppSettingsService;
 use App\Services\CatalogService;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 
 class AdminDataService
 {
     private ?Collection $bookOrders = null;
     private ?Collection $ticketPurchases = null;
+    private ?Collection $memberships = null;
     private ?Collection $paymentIntents = null;
     private ?Collection $contactMessageModels = null;
     private ?Collection $portalUsers = null;
@@ -524,9 +527,49 @@ class AdminDataService
                 'portalUserId' => $ticketPurchase->portal_user_id,
             ];
         });
+        $membershipRecords = $this->memberships()->map(function (Membership $membership): array {
+            return [
+                'id' => "membership_{$membership->id}",
+                'recordType' => 'membership',
+                'resourceId' => $membership->id,
+                'reference' => $membership->reference,
+                'type' => 'membership',
+                'status' => $membership->payment_status === 'Paid' ? 'completed' : 'pending',
+                'statusLabel' => $membership->payment_status,
+                'paymentStatus' => $this->normalizePaymentStatus($membership->payment_status),
+                'paymentStatusLabel' => $membership->payment_status,
+                'paymentMethod' => $this->paymentMethodLabel($membership->payment_method),
+                'source' => $membership->source ?: 'website',
+                'customerId' => $this->customerKey($membership->portal_user_id, $membership->email),
+                'customerName' => $membership->name,
+                'customerType' => 'Individual',
+                'relationshipType' => $membership->portal_user_id ? 'Portal customer' : 'Public website request',
+                'email' => $this->displayEmail($membership->email),
+                'phone' => $membership->phone,
+                'currency' => $membership->currency,
+                'total' => (float) $membership->amount,
+                'bookFormat' => null,
+                'downloadReady' => false,
+                'deliveryKind' => 'membership',
+                'createdAt' => optional($membership->created_at)->toIso8601String(),
+                'notes' => $membership->notes ?: 'Membership request captured through public website checkout.',
+                'fulfillment' => $membership->payment_status === 'Paid'
+                    ? 'Membership payment confirmed.'
+                    : 'Awaiting staff payment confirmation.',
+                'lines' => [[
+                    'kind' => 'membership',
+                    'label' => 'Annual MGI Membership',
+                    'quantity' => 1,
+                    'unitPrice' => (float) $membership->amount,
+                ]],
+                'linkedTicketIds' => [],
+                'portalUserId' => $membership->portal_user_id,
+            ];
+        });
 
         return $this->unifiedOrderRecords = $bookRecords
             ->concat($ticketRecords)
+            ->concat($membershipRecords)
             ->filter(fn (array $order): bool => $this->shouldExposeOperationalRecord(
                 $order['source'],
                 $order['paymentStatus'],
@@ -691,6 +734,19 @@ class AdminDataService
         return $this->ticketPurchases ??= TicketPurchase::query()->with('portalUser')->latest()->get();
     }
 
+    private function memberships(): Collection
+    {
+        if ($this->memberships) {
+            return $this->memberships;
+        }
+
+        if (! Schema::hasTable('memberships')) {
+            return $this->memberships = collect();
+        }
+
+        return $this->memberships = Membership::query()->with('portalUser')->latest()->get();
+    }
+
     private function paymentIntents(): Collection
     {
         return $this->paymentIntents ??= PaymentIntent::query()->latest()->get();
@@ -709,7 +765,7 @@ class AdminDataService
     private function ticketPaymentMap(): Collection
     {
         return $this->paymentIntents()
-            ->where('purchase_type', 'event-ticket')
+            ->whereIn('purchase_type', ['event-ticket', 'masterclass'])
             ->groupBy('purchase_id')
             ->map(fn (Collection $items) => $items->sortByDesc('created_at')->first());
     }
@@ -1112,6 +1168,20 @@ class AdminDataService
                 'email' => $this->displayEmail($order?->email ?: $paymentIntent->email),
                 'source' => $order?->source ?: data_get($paymentIntent->lenco_payload, 'source', 'online'),
                 'notes' => $order?->admin_notes,
+            ];
+        }
+
+        if ($paymentIntent->purchase_type === 'membership') {
+            /** @var Membership|null $membership */
+            $membership = $this->memberships()->firstWhere('id', $paymentIntent->purchase_id);
+
+            return [
+                'recordKey' => "membership_{$paymentIntent->purchase_id}",
+                'reference' => $membership?->reference,
+                'customerName' => $membership?->name,
+                'email' => $this->displayEmail($membership?->email ?: $paymentIntent->email),
+                'source' => $membership?->source ?: data_get($paymentIntent->lenco_payload, 'source', 'online'),
+                'notes' => $membership?->notes,
             ];
         }
 

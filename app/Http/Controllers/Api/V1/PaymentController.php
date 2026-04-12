@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Models\Order;
 use RuntimeException;
 use Illuminate\Http\Request;
+use App\Models\Membership;
 use App\Models\PaymentIntent;
 use Illuminate\Http\JsonResponse;
 use App\Models\TicketPurchase;
@@ -223,11 +224,15 @@ class PaymentController extends Controller
         PaymentIntent $paymentIntent,
         array $verification,
         string $purchaseType,
-        Order|TicketPurchase|null $purchase
+        Order|TicketPurchase|Membership|null $purchase
     ): array {
         $purchaseReference = $purchase?->reference;
         $purchaseId = $purchase?->id;
-        $queryKey = $purchaseType === 'event-ticket' ? 'ticket' : 'order';
+        $queryKey = match ($purchaseType) {
+            'event-ticket', 'masterclass' => 'ticket',
+            'membership' => 'membership',
+            default => 'order',
+        };
 
         return [
             'reference' => $paymentIntent->reference,
