@@ -171,9 +171,15 @@ class CatalogService
             throw new InvalidArgumentException('Event tickets are only available in Zambian Kwacha.');
         }
 
-        $round = $this->resolveActiveEventTicketRound($event, $moment);
         $priceStrategy = (string) ($ticketType['price_strategy'] ?? 'fixed');
-        $resolvedPrice = $priceStrategy === 'rounds'
+        $hasPricingRounds = array_values($salesConfig['rounds'] ?? []) !== [];
+        $round = null;
+
+        if ($hasPricingRounds) {
+            $round = $this->resolveActiveEventTicketRound($event, $moment);
+        }
+
+        $resolvedPrice = $priceStrategy === 'rounds' && $hasPricingRounds
             ? (float) data_get($round, 'standard_price_zmw', 0)
             : (float) ($ticketType['price_zmw'] ?? 0);
 

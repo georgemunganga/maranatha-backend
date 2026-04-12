@@ -748,10 +748,10 @@ class AdminDataService
                 $ticketTypes = collect($event['ticket_types'] ?? [])
                     ->map(function (array $ticketType) use ($event, $salesConfig): array {
                         $priceStrategy = $ticketType['price_strategy'] ?? 'fixed';
-                        $price = null;
+                        $rounds = $salesConfig['rounds'] ?? [];
+                        $currentRound = null;
 
-                        if ($priceStrategy === 'rounds') {
-                            $rounds = $salesConfig['rounds'] ?? [];
+                        if ($priceStrategy === 'rounds' && $rounds !== []) {
                             $currentRound = $this->getCurrentPricingRound($rounds, $salesConfig['timezone'] ?? 'Africa/Lusaka');
                             $price = $currentRound ? (float) data_get($currentRound, 'standard_price_zmw', 0) : null;
                         } else {
@@ -763,8 +763,8 @@ class AdminDataService
                             'label' => $ticketType['label'],
                             'price' => $price,
                             'priceStrategy' => $priceStrategy,
-                            'currentRoundKey' => $priceStrategy === 'rounds' ? data_get($this->getCurrentPricingRound($salesConfig['rounds'] ?? [], $salesConfig['timezone'] ?? 'Africa/Lusaka'), 'key') : null,
-                            'currentRoundLabel' => $priceStrategy === 'rounds' ? data_get($this->getCurrentPricingRound($salesConfig['rounds'] ?? [], $salesConfig['timezone'] ?? 'Africa/Lusaka'), 'public_label') : null,
+                            'currentRoundKey' => $priceStrategy === 'rounds' ? data_get($currentRound, 'key') : null,
+                            'currentRoundLabel' => $priceStrategy === 'rounds' ? data_get($currentRound, 'public_label') : null,
                         ];
                     })
                     ->values()

@@ -52,9 +52,9 @@ class SellerService
                 'total' => $pendingSales->sum('total'),
             ],
             'currentRound' => [
-                'key' => $currentRound['key'],
-                'label' => $currentRound['label'],
-                'priceZmw' => $currentRound['standard_price_zmw'],
+                'key' => $currentRound['key'] ?? null,
+                'label' => $currentRound['label'] ?? 'Standard price',
+                'priceZmw' => $currentRound['standard_price_zmw'] ?? null,
             ],
             'event' => [
                 'id' => 'evt_001',
@@ -147,7 +147,8 @@ class SellerService
         }
 
         $round = $this->getCurrentRound($eventConfig);
-        $unitPrice = $ticketTypeConfig['price_strategy'] === 'rounds'
+        $hasPricingRounds = ($eventConfig['ticket_sales']['rounds'] ?? []) !== [];
+        $unitPrice = $ticketTypeConfig['price_strategy'] === 'rounds' && $hasPricingRounds
             ? $round['standard_price_zmw']
             : ($ticketTypeConfig['price_zmw'] ?? 0);
         $total = $unitPrice * $quantity;
@@ -277,14 +278,15 @@ class SellerService
 
         foreach ($ticketTypesConfig as $typeConfig) {
             $priceStrategy = $typeConfig['price_strategy'] ?? 'fixed';
-            $price = $priceStrategy === 'rounds'
+            $hasPricingRounds = ($eventConfig['ticket_sales']['rounds'] ?? []) !== [];
+            $price = $priceStrategy === 'rounds' && $hasPricingRounds
                 ? ($currentRound['standard_price_zmw'] ?? 0)
                 : ($typeConfig['price_zmw'] ?? 0);
 
             $ticketTypes[] = [
                 'id' => $typeConfig['id'],
                 'name' => $typeConfig['label'],
-                'label' => $priceStrategy === 'rounds'
+                'label' => $priceStrategy === 'rounds' && $hasPricingRounds
                     ? "{$currentRound['public_label']} - K{$price}"
                     : $typeConfig['label'],
                 'price' => $price,
@@ -297,12 +299,12 @@ class SellerService
         return [
             'ticketTypes' => $ticketTypes,
             'currentRound' => [
-                'key' => $currentRound['key'],
-                'label' => $currentRound['label'],
-                'publicLabel' => $currentRound['public_label'],
-                'startsAt' => $currentRound['starts_at'],
-                'endsAt' => $currentRound['ends_at'],
-                'priceZmw' => $currentRound['standard_price_zmw'],
+                'key' => $currentRound['key'] ?? null,
+                'label' => $currentRound['label'] ?? 'Standard price',
+                'publicLabel' => $currentRound['public_label'] ?? 'Standard price',
+                'startsAt' => $currentRound['starts_at'] ?? null,
+                'endsAt' => $currentRound['ends_at'] ?? null,
+                'priceZmw' => $currentRound['standard_price_zmw'] ?? null,
             ],
         ];
     }
@@ -313,12 +315,12 @@ class SellerService
         $round = $this->getCurrentRound($eventConfig);
 
         return [
-            'key' => $round['key'],
-            'label' => $round['label'],
-            'publicLabel' => $round['public_label'],
-            'startsAt' => $round['starts_at'],
-            'endsAt' => $round['ends_at'],
-            'priceZmw' => $round['standard_price_zmw'],
+            'key' => $round['key'] ?? null,
+            'label' => $round['label'] ?? 'Standard price',
+            'publicLabel' => $round['public_label'] ?? 'Standard price',
+            'startsAt' => $round['starts_at'] ?? null,
+            'endsAt' => $round['ends_at'] ?? null,
+            'priceZmw' => $round['standard_price_zmw'] ?? null,
         ];
     }
 

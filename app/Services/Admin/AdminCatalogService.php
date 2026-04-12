@@ -350,9 +350,9 @@ class AdminCatalogService
                     'dateLabel' => $event['date_label'] ?? '',
                     'timeLabel' => $event['time_label'] ?? '',
                     'venue' => $event['location_label'] ?? '',
-                    'ticketTypes' => collect($event['ticket_types'] ?? [])->map(function (array $ticketType) use ($currentRound): array {
+                    'ticketTypes' => collect($event['ticket_types'] ?? [])->map(function (array $ticketType) use ($currentRound, $rounds): array {
                         $priceStrategy = $ticketType['price_strategy'] ?? 'fixed';
-                        $price = $priceStrategy === 'rounds'
+                        $price = $priceStrategy === 'rounds' && $rounds->isNotEmpty()
                             ? (float) data_get($currentRound, 'standard_price_zmw', 0)
                             : (float) ($ticketType['price_zmw'] ?? 0);
 
